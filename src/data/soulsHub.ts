@@ -91,10 +91,11 @@ export const SOULS_HUB_COPY: Record<Locale, SoulsHubCopy> = {
   },
 
   es: {
-    metaTitle: 'Guía de las 7 Almas de Undertale: Colores y Significado',
-    metaDescription: "Explora siete colores de Alma de Undertale, seis rasgos del Juego de Pelota y la interpretación roja de la comunidad, con historia y ejercicios de reflexión.",
+    metaTitle: 'Las 7 Almas de Undertale: Colores y Significado',
+    metaDescription: "Conoce las 7 almas de Undertale: color, rasgo y significado de cada una (Determinación, Valentía, Justicia y más). Guía completa, sin spoilers.",
     h1: 'Las 7 Almas de Undertale: Colores y Significado',
     lede: [
+      "Las 7 almas de Undertale son siete colores de SOUL —roja, naranja, amarilla, verde, cian, azul y morada—, cada una asociada por la comunidad a un rasgo: Determinación, Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia. El juego nunca confirma oficialmente esta correspondencia entre color y rasgo; es una lectura de la comunidad. Puedes <a href=\"/es/#test\" class=\"text-cyan-300 underline\">hacer el test en español</a> o <a href=\"/#test\" class=\"text-cyan-300 underline\">hacer el test en inglés</a>, y abrir la ficha de <a href=\"/es/souls/determination/\" class=\"text-cyan-300 underline\">cada alma</a> desde la tabla.",
       "Esta guía reúne siete colores de Alma y los temas cotidianos usados por nuestro test. Seis nombres de virtudes aparecen en el Juego de Pelota de Snowdin; Rojo / Determinación es una interpretación habitual de la comunidad.",
       "Usa la tabla para comparar colores y nuestras definiciones para la reflexión. Cada entrada enlaza a referencias del juego, objetos asociados, mecánicas de combate y ejercicios opcionales de escritura. Estos ejercicios no establecen la personalidad de los humanos caídos ni del jugador.",
     ],
@@ -137,6 +138,22 @@ export const SOULS_HUB_COPY: Record<Locale, SoulsHubCopy> = {
       {
         q: "¿Esta guía identifica el Alma más rara?",
         a: "No. No establece una clasificación de rareza a partir de la historia ni de los resultados del test. No tenemos datos poblacionales de este cuestionario, así que un resultado no indica lo excepcional que eres ni predice tus capacidades.",
+      },
+      {
+        q: "¿Qué son las 7 almas de Undertale?",
+        a: "Las 7 almas de Undertale son siete colores de SOUL: roja, naranja, amarilla, verde, cian, azul y morada. La comunidad asocia cada color con un rasgo (Determinación, Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia). El juego nunca confirma oficialmente esta correspondencia color–rasgo; es una lectura de la comunidad.",
+      },
+      {
+        q: "¿Qué significa el alma roja (Determinación)?",
+        a: "Rojo / Determinación es una interpretación habitual de la comunidad. El Juego de Pelota nombra Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia, pero Undertale no nombra explícitamente la Determinación como rasgo oficial del Alma roja. En este sitio es un tema de reflexión, no una biografía confirmada.",
+      },
+      {
+        q: "¿Cómo saber cuál es mi alma de Undertale?",
+        a: "Haz el test gratuito de 66 preguntas: ofrece siete puntuaciones independientes de 0 a 100, una por tema. Cada puntuación describe cuánto apoyan estas respuestas las afirmaciones agrupadas bajo ese tema. No tienen que sumar 100 y no son un diagnóstico.",
+      },
+      {
+        q: "¿Dónde puedo hacer el test gratuito de 66 preguntas?",
+        a: "El test está en la página de inicio, en español y en inglés. El resultado completo de siete puntuaciones es gratuito y no requiere cuenta; la revisión de respuestas y la tarjeta se generan en tu navegador.",
       },
     ],
     ctaTitle: "Prueba el Test de Reflexión de Siete Temas",
