@@ -18,11 +18,13 @@ User-agent: Anthropic-AI
 User-agent: PerplexityBot
 User-agent: GoogleOther
 User-agent: DuckAssistBot
+User-agent: Bingbot
 
 # Direct AI crawlers to llms.txt
 LLM-Content: https://soulvirtues.org/llms.txt
 
 # Public routes
+Allow: /
 Allow: /about/
 Allow: /contact/
 Allow: /privacy/
