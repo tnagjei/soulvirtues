@@ -1,0 +1,189 @@
+---
+// input: SOUL_COLORS_COPY_JA, SOUL_CODES, SOUL_SLUGS_BY_CODE, SOULS, and shared Quiz/FAQ modules
+// output: Japanese soul color landing page (/ja/soul-colors/) with the 66-question quiz, 7-color table, and single-source FAQPage schema
+// pos: src/components/SoulColorsPageJa.astro（更新规则：文件变更需同步本注释与所属目录 README）
+
+import Layout from '../layouts/Layout.astro';
+import Quiz from './Quiz.astro';
+import FAQ from './FAQ.astro';
+import { SOUL_COLORS_COPY_JA } from '../data/soulColorsCopyJa';
+import { soulColorCopyKey } from '../data/soulColorsCopyMeta';
+import { SOUL_CODES, SOUL_SLUGS_BY_CODE, SOULS, type SoulCode } from '../data/souls';
+import type { Locale } from '../i18n';
+
+interface Props {
+  lang?: 'ja';
+}
+
+const { lang = 'ja' } = Astro.props;
+const copy = SOUL_COLORS_COPY_JA;
+const siteUrl = 'https://soulvirtues.org';
+const pagePath = '/ja/soul-colors/';
+const pageUrl = `${siteUrl}${pagePath}`;
+
+const colorNames: Record<SoulCode, string> = {
+  DET: 'ケツイ',
+  BRV: 'ゆうき',
+  JUS: 'せいぎ',
+  KND: 'やさしさ',
+  PAT: 'にんたい',
+  INT: 'せいじつ',
+  PER: 'こんき',
+};
+
+const colorCards = SOUL_CODES.map(code => ({
+  code,
+  name: colorNames[code],
+  hex: SOULS[code].hex,
+  path: `/ja/souls/${SOUL_SLUGS_BY_CODE[code]}/`,
+  copyKey: soulColorCopyKey(code),
+}));
+
+const faqs = copy.faq;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: copy.title,
+      description: copy.desc,
+      inLanguage: lang,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map(item => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={copy.title}
+  description={copy.desc}
+  canonicalUrl={pageUrl}
+  structuredData={structuredData}
+  lang={lang as Locale}
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+    <header>
+      <h1 class="text-3xl sm:text-5xl font-black text-white font-mono tracking-tight leading-tight mb-5">{copy.h1}</h1>
+      <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+        {copy.intro} <a href="/ja/souls/" class="text-cyan-300 underline">7つのソウルの一覧を見る</a>
+      </p>
+    </header>
+
+    <section class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono mb-4">7色 / 7つの美德</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm text-gray-300">
+        {copy.facts.map(fact => <li>{fact}</li>)}
+      </ul>
+    </section>
+
+    <section id="test" class="scroll-mt-24">
+      <Quiz lang={lang as Locale} />
+    </section>
+
+    <section class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono mb-4">Undertale ソウルカラー一覧</h2>
+      <p class="text-sm text-gray-300 leading-relaxed mb-5">Undertaleでは、人間のソウルが1つの色で示され、7つの色それぞれに1つの美徳が結びついています。下の表では、左に色、中央にソウル名、右にその特質と意味を簡潔にまとめています。</p>
+      <div class="overflow-x-auto mb-5">
+        <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+          <thead class="text-gray-400 font-mono uppercase">
+            <tr>
+              <th class="py-2 pr-4">色</th>
+              <th class="py-2 pr-4">ソウル名</th>
+              <th class="py-2 pr-4">特質・意味</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-gray-800 align-top"><td class="py-3 pr-4 text-gray-300">赤</td><td class="py-3 pr-4 text-gray-300"><a href="/ja/souls/determination/" class="text-cyan-300 underline">ケツイ</a></td><td class="py-3 pr-4 text-gray-300">（Determination）ゲーム中でソウルが赤く示される色。やめれば楽な場面でも、やめずに続けること。</td></tr>
+            <tr class="border-t border-gray-800 align-top"><td class="py-3 pr-4 text-gray-300">オレンジ</td><td class="py-3 pr-4 text-gray-300"><a href="/ja/souls/bravery/" class="text-cyan-300 underline">ゆうき</a></td><td class="py-3 pr-4 text-gray-300">（Bravery）怖さが消えた後ではなく、怖いまま行動すること。</td></tr>
+            <tr class="border-t border-gray-800 align-top"><td class="py-3 pr-4 text-gray-300">黄</td><td class="py-3 pr-4 text-gray-300"><a href="/ja/souls/justice/" class="text-cyan-300 underline">せいぎ</a></td><td class="py-3 pr-4 text-gray-300">（Justice）何が公平かを強く感じ、それを実現しようとすること。</td></tr>
+            <tr class="border-t border-gray-800 align-top"><td class="py-3 pr-4 text-gray-300">緑</td><td class="py-3 pr-4 text-gray-300"><a href="/ja/souls/kindness/" class="text-cyan-300 underline">やさしさ</a></td><td class="py-3 pr-4 text-gray-300">（Kindness）時間・注意・心地よさを割いてでも助けること。</td></tr>
+            <tr class="border-t border-gray-800 align-top"><td class="py-3 pr-4 text-gray-300">水色</td><td class="py-3 pr-4 text-gray-300"><a href="/ja/souls/patience/" class="text-cyan-300 underline">にんたい</a></td><td class="py-3 pr-4 text-gray-300">（Patience）まだ答えのない問題で、急がず待ち、見極めること。</td></tr>
+            <tr class="border-t border-gray-800 align-top"><td class="py-3 pr-4 text-gray-300">青</td><td class="py-3 pr-4 text-gray-300"><a href="/ja/souls/integrity/" class="text-cyan-300 underline">せいじつ</a></td><td class="py-3 pr-4 text-gray-300">（Integrity）誰も確認していなくても、言ったことを実行すること。</td></tr>
+            <tr class="border-t border-gray-800 align-top"><td class="py-3 pr-4 text-gray-300">紫</td><td class="py-3 pr-4 text-gray-300"><a href="/ja/souls/perseverance/" class="text-cyan-300 underline">こんき</a></td><td class="py-3 pr-4 text-gray-300">（Perseverance）面白い部分が終わった後も、続けること。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-gray-300 leading-relaxed">各ソウル名のリンクを開くと、作中での表現やファンによる解釈の詳細ページを確認できます。</p>
+    </section>
+
+    <section class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono mb-4">ソウルカラーとその特徴</h2>
+      <p class="text-sm text-gray-300 leading-relaxed mb-4">色と美徳の対応はシンプルですが、逆向きに捉えられやすい点があります。ソウルカラーは固定された性格タイプではなく、特質も一時的な気分ではありません。それぞれの色は1つの美徳を表しており、このテストでは「本当に難しい場面に直面したとき、7つのうちどれに頼りやすいか」を尋ねています。</p>
+      <p class="text-sm text-gray-300 leading-relaxed mb-4">そのため、同じソウルカラーになった2人でも理由はまったく異なることがあります。たとえば同じやさしさの得点が高くても、気づいて自ら手を差し伸べる人もいれば、断れずに引き受けてしまう人もいます。色は同じでも、実際の行動は同じではありません。</p>
+      <p class="text-sm text-gray-300 leading-relaxed">この一覧表は結論や性格ラベルではなく、振り返りのための出発点としてお読みください。思いがけない色が出たときは、「この結果は間違っているか」と考えるよりも、「最近いつこのように行動したか、そしていつ避けたか」と問いかけてみるほうが役に立ちます。</p>
+    </section>
+
+    <section class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono mb-4">カラーテストと特性テストの違いは？</h2>
+      <p class="text-sm text-gray-300 leading-relaxed mb-4">カラーテストは7色の中から1つのソウルカラーを返します。特性テストは7つの美徳をそれぞれ個別に測定してパーセンテージで示すため、最も高い色だけでなく、2番目に高い美徳もあわせて確認できます。</p>
+      <p class="text-sm text-gray-300 leading-relaxed mb-4">どちらも当サイトで受けられますが、見ている観点が異なります。すぐに結果がわかりシェアしやすい1色を求めるときは本ページのテストが向いています。7項目の詳しい割合を見たいときは、66問で7つの美徳をすべて採点する<a href="/ja/" class="text-cyan-300 underline">66問テスト</a>をご利用ください。2つのソウルの違いを並べて比べたい場合は<a href="/ja/compare/" class="text-cyan-300 underline">比較ページ</a>も役立ちます。</p>
+      <p class="text-sm text-gray-300 leading-relaxed">なお、いずれもゲームの7つのソウルを題材にした自己振り返り用のファン向けクイズであり、心理評価ではありません。</p>
+    </section>
+
+    <section class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono mb-4">{copy.compare.title}</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+          <thead class="text-gray-400 font-mono uppercase">
+            <tr>
+              <th class="py-2 pr-4">テストの種類</th>
+              {copy.compare.heads.map(head => <th class="py-2 pr-4">{head}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {copy.compare.rows.map(row => (
+              <tr class="border-t border-gray-800 align-top">
+                {row.map(cell => <td class="py-3 pr-4 text-gray-300">{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-5 text-xs text-gray-400">{copy.compare.note}</p>
+    </section>
+
+    <section class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono mb-4">{copy.howto.title}</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-sm text-gray-300">
+        {copy.howto.steps.map(step => <li>{step}</li>)}
+      </ol>
+      <p class="mt-4 text-sm text-gray-300 leading-relaxed">質問の出典や順転・逆転採点の考え方については、<a href="/ja/method/" class="text-cyan-300 underline">判定方法と出典の詳細</a>をご覧ください。</p>
+    </section>
+
+    <section class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono mb-4">{copy.maker.title}</h2>
+      <p class="text-sm text-gray-300 mb-5">{copy.maker.hint}</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {colorCards.map(card => (
+          <a href={card.path} class="min-h-[72px] p-4 bg-black border border-gray-800 hover:border-white transition-colors">
+            <span class="inline-block w-4 h-4 mr-2 border border-white/20" style={`background: ${card.hex}`} aria-hidden="true"></span>
+            <span class="font-mono font-bold text-white">{card.name}</span>
+            <span class="block mt-1 text-xs text-gray-400">{copy.maker.colors[card.copyKey]}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="pixel-card-sub p-5 sm:p-7" id="faq">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-wide mb-5">よくある質問</h2>
+      <FAQ faqs={faqs} />
+    </section>
+
+    <nav class="border-t border-gray-800 pt-6 text-xs sm:text-sm font-mono flex flex-wrap gap-4" aria-label="関連ページ">
+      <a href="/ja/souls/" class="text-cyan-300 underline">/ja/souls/</a>
+      <a href="/ja/method/" class="text-cyan-300 underline">/ja/method/</a>
+      <a href="/ja/compare/" class="text-cyan-300 underline">/ja/compare/</a>
+    </nav>
+  </article>
+</Layout>

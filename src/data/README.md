@@ -24,3 +24,6 @@
 - compareHub.ts：/compare/ 汇总页的五语言页面级文案（TDH、导语、使用说明与 CTA）
 - paidReport.ts：已购报告的私有访问凭证存取与校验、结账重试保护，以及付款接口响应的边界解析；访问令牌仅存本地并用于向服务端换取订单真实状态
 - aiReport.ts：AI结构、七维度、实际最强/最弱题号校验、可见正文提取和按下次重试时间安排阅读页刷新；PDF使用同一份缓存正文。
+- soulColorsCopy.ts：英文版 /soul-colors/ 落地页文案与 FAQ 数据源
+- soulColorsCopyMeta.ts：灵魂代码到七色 slug 的映射工具
+- soulColorsCopyJa.ts：日文版 /ja/soul-colors/ 落地页文案、7色译名与 5 条单源 FAQ 数据

@@ -1,0 +1,63 @@
+---
+// input: None (static Japanese Contact page translated directly from src/pages/contact.astro)
+// output: Japanese Contact page with official domain email link and feedback information
+// pos: src/pages/ja/contact/index.astro（更新规则：文件变更需同步本注释与所属目录 README）
+
+import Layout from '../../../layouts/Layout.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://soulvirtues.org/ja/contact/#webpage",
+  "url": "https://soulvirtues.org/ja/contact/",
+  "name": "お問い合わせ - Soul Virtues Extractor",
+  "description": "Soul Virtues Extractor（soulvirtues.org）へのフィードバック、不具合報告、各種お問い合わせ窓口です。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://soulvirtues.org/#website",
+    "name": "Soul Virtues Extractor",
+    "url": "https://soulvirtues.org/"
+  }
+};
+---
+
+<Layout
+  title="お問い合わせ - Soul Virtues Extractor"
+  description="Soul Virtues Extractor（soulvirtues.org）へのフィードバック、不具合報告、各種お問い合わせ窓口です。"
+  canonicalUrl="https://soulvirtues.org/ja/contact/"
+  structuredData={structuredData}
+  lang="ja"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
+    <h1 class="text-3xl sm:text-5xl font-black text-white font-mono mb-4">お問い合わせ</h1>
+    <p class="text-gray-400 text-sm max-w-md mx-auto mb-10">
+      66問テストに関するご質問やご感想、ご提案などがありましたら、ぜひお寄せください。
+    </p>
+
+    <div class="pixel-card p-8 sm:p-12 text-left space-y-6">
+      <div class="flex items-center gap-4 border-b border-gray-800 pb-6">
+        <div class="w-12 h-12 bg-black border-2 border-red-500 text-red-400 flex items-center justify-center flex-shrink-0">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-white font-bold font-mono text-base">公式サポートメール</h3>
+          <!--email_off--><a href="mailto:contact@soulvirtues.org" class="text-red-400 font-mono text-sm hover:underline">
+            contact@soulvirtues.org
+          </a><!--/email_off-->
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs text-gray-400 leading-relaxed">
+        <p>
+          <strong class="text-gray-300">フィードバック：</strong>質問文の表現、パーセンテージの計算、モバイル表示などについて気になる点を見つけた場合は、お使いの端末名とブラウザの種類をあわせてお知らせください。
+        </p>
+        <p>
+          <strong class="text-gray-300">返信の目安：</strong>すべてのお問い合わせについて、24〜48営業時間以内の返信を目標としています。
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,146 @@
+---
+// input: None (static Japanese Privacy Policy page translated directly from src/pages/privacy.astro)
+// output: Japanese Privacy Policy page covering client-side quiz processing, payments, analytics, advertising, and AI reports
+// pos: src/pages/ja/privacy/index.astro（更新规则：文件变更需同步本注释与所属目录 README）
+
+import Layout from '../../../layouts/Layout.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://soulvirtues.org/ja/privacy/#webpage",
+  "url": "https://soulvirtues.org/ja/privacy/",
+  "name": "プライバシーポリシー - Soul Virtues Extractor",
+  "description": "Soul Virtues Extractor（soulvirtues.org）のプライバシーポリシー。透明性のあるブラウザ側処理、アカウント不要、ローカルデータの保護方針を記載しています。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://soulvirtues.org/#website",
+    "name": "Soul Virtues Extractor",
+    "url": "https://soulvirtues.org/"
+  }
+};
+---
+
+<Layout
+  title="プライバシーポリシー - Soul Virtues Extractor"
+  description="Soul Virtues Extractor（soulvirtues.org）のプライバシーポリシー。透明性のあるブラウザ側処理、アカウント不要、ローカルデータの保護方針を記載しています。"
+  canonicalUrl="https://soulvirtues.org/ja/privacy/"
+  structuredData={structuredData}
+  lang="ja"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div class="mb-10 text-center">
+      <h1 class="text-3xl sm:text-5xl font-black text-white font-mono mb-4">プライバシーポリシー</h1>
+      <p class="text-gray-400 text-xs font-mono">最終更新日：2026年10月22日</p>
+    </div>
+
+    <div class="pixel-card p-6 sm:p-10 space-y-6 text-gray-300 text-sm leading-relaxed">
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">1. 概要</h2>
+        <p>
+          Soul Virtues Extractor（以下「当方」または「本サイト」）は、お客様のプライバシー保護に取り組んでいます。本プライバシーポリシーは、お客様が本サイト（soulvirtues.org）をご利用になる際（無料のテストを受ける場合および有料レポートを購入する場合を含む）のデータの取り扱い方針について説明するものです。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">2. クライアント側での処理（Client-Side Processing）</h2>
+        <p>
+          66問のテスト、スコア計算、回答の解説、および画像カードは、お客様のブラウザ内でローカルに計算されます。当方の Analytics（アクセス解析）イベントには、個々の回答、スコア、特質の結果は含まれません。Microsoft Clarity は、クイズを提供する5言語のホームページでは読み込まれません。利用統計、広告、決済、および AI によるレポート生成支援については、以下の各項目で個別に説明します。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">3. ローカルストレージ（Local Storage）</h2>
+        <p>
+          ブラウザのローカルストレージには、バージョン管理された回答の進捗、音声設定、送信済みの機能投票選択、プライベートレポートのアクセス認証情報、およびお客様の実践メモが保存されます。メモは記入した端末上にとどまります。V2 の進捗状況は、設問 ID をキーとしてこのブラウザ内の5言語ページ間で共有されます。旧バンクの進捗は新しい質問には適用されません。ブラウザの設定からローカル記録を削除できますが、その操作を行うとローカルのレポート認証情報も削除されます。あらかじめプライベートリンクまたは PDF を保存してください。有料ガイドの保存については後述します。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">4. 決済と Merchant of Record（販売記録上の販売者：Waffo Pancake）</h2>
+        <p>
+          有料レポートをご購入いただく場合、販売は merchant of record（販売記録上の販売者／法的販売者）として機能する <strong>Waffo Pancake</strong> によって行われます。Waffo は、決済、領収書発行、税務コンプライアンス、不正防止、および返金対応のために、決済画面でカード情報および購入用メールアドレスを収集します。当方がお客様の完全なカード番号を受け取ることはありません。当方がアクセス権を付与しサポート対応を行えるよう、Waffo は注文ステータス、注文番号、および購入用メールアドレスを当方と共有します。
+        </p>
+        <p class="mt-2">
+          チェックアウトを選択して保存に関する通知に同意すると、スコアを再計算し英語・スペイン語版のガイドのスナップショットを非公開の Cloudflare D1 データベースに保存するため、66問すべての回答が当方のサーバーへ送信されます。保存されたガイドにはスコアと回答の記録が含まれます。当方はこれをレポート ID、ハッシュ化されたアクセス認証情報、および確認済みの Waffo 注文と紐づけます。Waffo へ送られるのはレポート ID と商品識別メタデータのみであり、テストの回答、スコア、メモ、またはプライベートアクセストークンを Waffo に送信することはありません。トークンはお客様のブラウザおよびプライベートリンクのフラグメント部分に保存されるため、そのリンクを所持する人は誰でもガイドにアクセスできます。
+        </p>
+        <p class="mt-2">
+          オンラインアクセスは、お支払いの確認から30日後に終了します。有効期限切れのガイド記録および31日以上経過した未払いドラフトは、厳密に保証された特定の削除時刻ではなく、チェックアウトのメンテナンス処理時に削除されます。決済イベント識別子は、31日経過後のメンテナンスまで再試行の重複排除のために保持されます。チェックアウトの不正利用防止のため、レポートデータベースには生の IP アドレスではなくハッシュ化された1時間単位のリクエストバケットを保持しており、古いバケットは1日後にメンテナンス時に削除されます。削除や代替リンクの発行を希望される場合は、購入時のメールアドレスから注文番号を添えて当方までご連絡ください。Waffo は、独自のポリシーおよび法的義務に基づき取引記録を保持します。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">5. AI によるレポート生成支援（Field Guide ＆ 有料レポート）</h2>
+        <p>
+          新しい有料レポートのご購入時、チェックアウトの通知において AI 処理への同意確認を求めます。お支払いの確認後、当方はパーソナライズされた解説、実践シナリオ、および7日間の振り返りプランを生成するため、<strong>66のテスト設問文と実際の回答、その採点方向（順転／逆転）、算出された7つのスコア、およびレポート言語</strong>を自動的に DeepSeek へ送信します。お名前、メールアドレス、メモ、プライベートアクセストークン、注文番号、または決済詳細は AI に送信しません。提供事業者は独自の規約に基づきリクエストを処理します。ブラウザを閉じた後も生成処理は継続される場合があります。検証済みのテキストはお客様のプライベートガイドとともに保存されるため、同じレポートを再度開いた際に再生成されることはありません。失敗したリクエストは規定回数まで再試行され、完了済みの AI レポートとして扱われることはありません。これ以前の注文については、レポートページ上で別途ご同意いただいた場合に限り個々の回答を AI へ送信します。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">6. アナリティクスおよびパフォーマンスツール</h2>
+        <p>
+          トラフィックの傾向を把握しユーザー体験を最適化するため、当方は第三者の解析サービスを利用しています：
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 mt-2 pl-2 text-gray-400">
+          <li><strong class="text-gray-200">Google Analytics：</strong>テスト完了、カードダウンロード、選択された機能投票カテゴリなどの利用イベント、および標準的なリクエストメタデータを処理します。これらのイベントにはクイズの回答、スコア、特質の結果、および自由記述の提案内容は含まれません。</li>
+          <li><strong class="text-gray-200">Microsoft Clarity：</strong>利用記録やヒートマップを提供するため静的情報ページで動作します。クイズをホストする5言語のホームページでは読み込まれないため、クイズの操作や動的な結果は記録されません。Clarity が動作するページでは、標準的なメタデータが処理される場合があります。</li>
+          <li><strong class="text-gray-200">Cloudflare Pages ＆ セキュリティログ：</strong>DDoS 緩和、エッジパフォーマンス、および決済関連エンドポイントにおける不正利用防止のみを目的として、標準的なリクエストメタデータ（IP アドレスおよびリクエスト時刻を含む）を処理します。</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">7. Cookie および第三者広告（Adsterra）</h2>
+        <p>
+          当方は独立した広告ネットワークである Adsterra を通じて広告を表示しています。広告枠はページコンテンツの後に独立した第三者スクリプトとして読み込まれるため、クイズの進行を妨げません。
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 mt-2 pl-2 text-gray-400">
+          <li>Adsterra およびその広告パートナーは、広告配信の測定や、許可される範囲内でお客様の本サイトまたは他サイトへの訪問に基づく広告選定のために、Cookie、ウェブビーコン、または類似の識別子を設定する場合があります。</li>
+          <li>当方はお客様のテスト回答、特質スコア、またはレポート内容を広告ネットワークへ渡しません。広告スクリプトが受け取るのは、ブラウザが任意の第三者リソースへ送信する標準的なリクエスト情報（IP アドレス、ユーザーエージェント、ページ URL など）のみです。</li>
+          <li>ブラウザの設定から、いつでも広告 Cookie をブロックまたは削除できます。これらをブロックしてもクイズや無料結果の表示には影響しません。インタレストベース広告に関する選択は、<a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-red-400 underline font-mono">www.aboutads.info</a> または <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer" class="text-red-400 underline font-mono">www.youronlinechoices.com</a> でも確認できます。</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">8. ユーザーの権利および世界のプライバシー規制</h2>
+        <p>
+          お住まいの地域によっては、適用される法令（欧州経済領域 EEA / 英国居住者向けの GDPR、またはカリフォルニア州居住者向けの CCPA/CPRA など）に基づき特定のプライバシー権が認められる場合があります：
+        </p>
+        <ul class="list-disc list-inside space-y-1.5 mt-2 pl-2 text-gray-400">
+          <li><strong class="text-gray-200">EEA / 英国のユーザー（GDPR）：</strong>お客様には、ご自身の個人データへのアクセス、訂正、または消去を求める権利、およびブラウザの Cookie 設定を通じて必須ではない Cookie への同意を管理または撤回する権利があります。当方がお客様との契約の履行（決済の処理および購入されたレポートの提供）または当方の正当な利益（サイトのセキュリティ確保および不正利用防止）のためにデータを処理する場合、当方はこれらの法的根拠に依拠しており、お客様は正当な利益に基づく処理に対して異議を申し立てることができます。</li>
+          <li><strong class="text-gray-200">カリフォルニア州の居住者（CCPA/CPRA）：</strong>当方は金銭的対価を得て個人情報を販売することはありません。当方が利用するサービス提供者には、Cloudflare（ホスティング）、Google（アナリティクス）、Adsterra（広告）、Microsoft Clarity（アナリティクス）、Waffo Pancake（merchant of record としての決済処理）、および DeepSeek（第5項で記載したとおり、66のテスト設問文、実際の回答、採点方向、7つのスコア、およびレポート言語を用いた有料レポートの解釈生成。お名前、メールアドレス、決済詳細、プライベートアクセストークン、メモは AI に送信されません）が含まれます。</li>
+        </ul>
+        <p class="mt-2">
+          権利を行使される場合は、下記の連絡先までお問い合わせください。購入記録および請求書記録は法的販売者としての Waffo Pancake が保有し税法上の要件に従って保持されるため、それらの記録に関する削除要請は Waffo Pancake のポリシーに従います。当方はお客様のご要望を転送し、可能な範囲で支援いたします。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">9. 子どものプライバシー</h2>
+        <p>
+          本サイトは一般の視聴者向けに設計されており、13歳未満の子どもから意図的に個人情報を収集または勧誘することはありません。商品の購入には、利用者が18歳以上であること、または親権者もしくは法定代理人の同意と監督があることが必要です。子どもが保護者の同意なく購入を行ったと思われる場合は、当方までご連絡ください。Waffo Pancake を通じた返金手続きを支援いたします。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">10. 任意のフィードバック</h2>
+        <p>プリセットの機能投票では、選択されたカテゴリと言語が Analytics に送信される場合があります。自由記述の提案内容は Analytics に送信されません。MakeThisBetter のフィードバックリンクまたはウィジェットをご利用の場合、送信を選択された情報がフィードバックサービスに送られます。機微な個人情報は入力しないでください。フィードバックは任意であり、テスト結果には影響しません。</p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">11. 国際データ移転</h2>
+        <p>
+          当方のホスティング、アナリティクス、広告、および決済の提供事業者はグローバルに事業を展開しており、レポート生成に用いられる AI 提供事業者はお客様の居住国外にあるサーバー（米国、または DeepSeek の場合は中国を含む）でリクエストを処理します。チェックアウト時のご同意およびお支払い確認後、DeepSeek は66のテスト設問文と実際の回答、採点方向、7つのスコア、およびレポート言語を受け取ります。お名前、メールアドレス、決済詳細、プライベートアクセストークン、およびメモは含まれません。無料クイズの採点はお客様のブラウザ内にとどまり、チェックアウトを選択した場合に限り第4項および第5項に記載された個別のサーバー保存と AI 処理が有効になります。チェックアウト時に収集される購入者名、メールアドレス、および決済詳細は、法的販売者である Waffo Pancake により独自のグローバルコンプライアンスプログラムのもとで処理されます。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">12. お問い合わせ</h2>
+        <p>
+          本プライバシーポリシーに関するご質問やご意見がございましたら、以下のメールアドレスまでご連絡ください：
+          <!--email_off--><a href="mailto:contact@soulvirtues.org" class="text-red-400 underline font-mono">contact@soulvirtues.org</a><!--/email_off-->
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

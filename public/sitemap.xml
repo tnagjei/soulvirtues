@@ -903,24 +903,36 @@
   </url>
   <url>
     <loc>https://soulvirtues.org/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/about/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/about/" />
     <lastmod>2026-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://soulvirtues.org/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/contact/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/contact/" />
     <lastmod>2026-10-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://soulvirtues.org/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/privacy/" />
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://soulvirtues.org/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/terms/" />
     <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -1024,10 +1036,56 @@
   <url>
     <loc>https://soulvirtues.org/soul-colors/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/soul-colors/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/soul-colors/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/soul-colors/" />
     <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://soulvirtues.org/ja/soul-colors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/soul-colors/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/soul-colors/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/soul-colors/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://soulvirtues.org/ja/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/about/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/about/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://soulvirtues.org/ja/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/contact/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/contact/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://soulvirtues.org/ja/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/privacy/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://soulvirtues.org/ja/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/terms/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://soulvirtues.org/ja/terms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/terms/" />
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
 

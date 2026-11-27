@@ -97,15 +97,11 @@ const isQuizPage = baseRel === "/";
     </script>
 
     <!-- Multilingual Hreflang SEO Tags -->
-    {isSoulColorsPage ? (
+    {isSoulColorsPage || isUnlocalized ? (
       <>
-        <link rel="alternate" hreflang="en" href={`${siteUrl}/soul-colors/`} />
-        <link rel="alternate" hreflang="x-default" href={`${siteUrl}/soul-colors/`} />
-      </>
-    ) : isUnlocalized ? (
-      <>
-        <link rel="alternate" hreflang="en" href={fullCanonical} />
-        <link rel="alternate" hreflang="x-default" href={fullCanonical} />
+        <link rel="alternate" hreflang="en" href={hrefEn} />
+        <link rel="alternate" hreflang="ja" href={hrefJa} />
+        <link rel="alternate" hreflang="x-default" href={hrefDefault} />
       </>
     ) : (
       <>

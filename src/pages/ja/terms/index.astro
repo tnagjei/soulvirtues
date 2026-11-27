@@ -1,0 +1,154 @@
+---
+// input: None (static Japanese Terms of Service page translated directly from src/pages/terms.astro)
+// output: Japanese Terms of Service covering verified purchases, saved private guides, recovery, refunds, and AI disclosures
+// pos: src/pages/ja/terms/index.astro（更新规则：文件变更需同步本注释与所属目录 README）
+
+import Layout from '../../../layouts/Layout.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://soulvirtues.org/ja/terms/#webpage",
+  "url": "https://soulvirtues.org/ja/terms/",
+  "name": "利用規約 - Soul Virtues Extractor",
+  "description": "Soul Virtues Extractor（soulvirtues.org）の利用規約。利用上のガイドライン、デジタル商品の購入、返金ポリシー、免責事項について定めています。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://soulvirtues.org/#website",
+    "name": "Soul Virtues Extractor",
+    "url": "https://soulvirtues.org/"
+  }
+};
+---
+
+<Layout
+  title="利用規約 - Soul Virtues Extractor"
+  description="Soul Virtues Extractor（soulvirtues.org）の利用規約。利用上のガイドライン、デジタル商品の購入、返金ポリシー、免責事項について定めています。"
+  canonicalUrl="https://soulvirtues.org/ja/terms/"
+  structuredData={structuredData}
+  lang="ja"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div class="mb-10 text-center">
+      <h1 class="text-3xl sm:text-5xl font-black text-white font-mono mb-4">利用規約</h1>
+      <p class="text-gray-400 text-xs font-mono">最終更新日：2026年10月22日</p>
+    </div>
+
+    <div class="pixel-card p-6 sm:p-10 space-y-6 text-gray-300 text-sm leading-relaxed">
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">1. 規約への同意</h2>
+        <p>
+          Soul Virtues Extractor（soulvirtues.org）にアクセスし利用することにより、お客様は本利用規約に拘束されることに同意するものとします。本規約のいずれかの部分に同意されない場合は、直ちに本ウェブサイトの利用を中止してください。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">2. 娯楽および情報提供の目的</h2>
+        <p>
+          Soul Virtues Extractor は、娯楽、教育、およびファンによる自己省察の目的でのみ提供されています。無料のクイズおよび有料レポートの双方における結果は、回答尺度に基づく独立したスコアと独自の創作テキストであり、母集団におけるパーセンタイル、道徳的評価、正式な心理評価、臨床医学上の助言、またはいかなる種類の診断でもありません。質問バンクが変更されると測定対象も変わるため、異なるバージョンのテスト結果を直接比較可能なものとして扱わないでください。精神的な苦痛を感じている場合は、資格を有する専門家に支援を求めてください。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">3. 利用資格および年齢要件</h2>
+        <p>
+          本ウェブサイト上で購入を行うには、18歳以上であるか、または親権者もしくは法定代理人の認識、同意、および監督のもとで行う必要があります。無料クイズは引き続き一般の利用者にご利用いただけます。保護者の同意なく未成年者によって行われた購入については、返金および該当コンテンツへのアクセス取り消しの対象となる場合があります。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">4. デジタル商品、価格および決済</h2>
+        <p>
+          基本的な66問の自己省察クイズおよび主要なソウルの結果は無料でご利用いただけますが、当方は有料デジタル商品である <strong>Seven Virtues: Personal Trait Archive &amp; Guidebook</strong>（「有料レポート」／Paid Report）を、チェックアウト画面に表示される一回限りの料金で提供しています。当方は随時、特別価格（明確に表示された導入キャンペーン価格など）を提供する場合がありますが、このようなプロモーションは任意かつ誠実に表示されるものであり、いつでも終了することがあります。
+        </p>
+        <p class="mt-2">
+          すべての販売は、有料レポートの merchant of record（販売記録上の販売者／法的販売者）として機能する <strong>Waffo Pancake</strong> によって行われます。お支払いは Waffo Pancake の安全なチェックアウトページ上で処理され、注文処理、請求書発行、税務コンプライアンス、および領収書の送付のためにお客様の決済詳細およびメールアドレスが Waffo Pancake によって収集されます。注文を確定することにより、お客様は選択されたお支払い方法への課金を承認したものとみなされます。適用される売上税、VAT、または GST は、必要な地域において Waffo Pancake により計算・納付されます。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">5. デジタル商品の提供</h2>
+        <p>
+          チェックアウト前に、当方は66項目すべての回答から生成されたプライベートガイドを保存します。お支払いの確認後、保存された66の設問文と回答に対し、7つの特質リーディング、14件の実際の回答記録（answer receipts）、実践シナリオ、および7日間の振り返りプランを含む DeepSeek によるパーソナライズ解釈を自動的にリクエストします。生成には数分かかる場合があり、ページを閉じてもバックグラウンドで継続されます。準備が完了するとプライベートリンクに保存済み結果が表示され、再度支払ったり生成をリクエストしたりする必要はありません。生成が正常に完了すると完全な PDF が利用可能になります。お支払い後は Waffo 画面の <strong>Done</strong> をクリックして戻ってください。当方はアクセスを付与する前に注文を確認します。確認が遅れている場合は「Check again」を使用し、二重に支払わないでください。Waffo から取引の領収書が送付されますが、これはプライベートレポートリンクとは別のものです。
+        </p>
+        <p class="mt-2">
+          <strong>PDF とプライベートリンクを保存してください。</strong>オンラインアクセスはお支払い確認から30日間有効で、英語およびスペイン語に対応しています。プライベートリンクを使えば保存されたガイドを別の端末でも開くことができ、そのリンクを知っている人は誰でも閲覧できます。実践メモは記入したブラウザ内にとどまるため、保存する PDF に含めてください。リンクを紛失した場合は、30日以内に購入時のメールアドレスから Waffo の注文番号を添えて
+          <!--email_off--><a href="mailto:tangjei414@gmail.com" class="text-yellow-400 underline font-mono">tangjei414@gmail.com</a><!--/email_off-->
+          までご連絡ください。購入を確認できた場合、追加のお支払いなしで元のガイドに対する代替リンクを発行できます。サポートによる復旧対応は手動で行われます。対象となるご購入については、レポート準備完了リンクを購入時のメールアドレス宛に送信する場合もあります。これは Waffo の取引領収書とは別のものですので、準備完了メールが届かない場合に備え、必ずご自身のプライベートリンクと PDF を保存してください。返金された注文についてはオンラインアクセスが失効します。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">6. 返金および異議申し立て</h2>
+        <p>
+          記録上の販売者（seller of record）は Waffo Pancake であるため、有料レポートに関する返金および決済上の異議申し立ては、チェックアウト時および領収書メールに記載された Waffo Pancake およびその購入者保護・返金ポリシーを通じて処理されます。Waffo の公式チャネルを通じて行われた要請は、本規約と矛盾するいかなる記述よりも優先されます。適用法により法定の撤回権（statutory right of withdrawal、例えば EU や英国における権利）が認められる場合、その権利は保持され、即時提供されるデジタルコンテンツに関する Waffo Pancake の購入者規約に従い、有料レポートの初回使用をもって放棄されたものとみなされます。
+        </p>
+        <p class="mt-2">
+          <strong>技術的不具合保証（Technical Failure Guarantee）：</strong>チェックアウトまたはレポート生成中に技術的エラーが発生した場合（例：課金されたにもかかわらず24時間以内に有料レポートへアクセスできない場合）、お客様には全額返金を受ける権利があります。返金またはサポートを要請される場合は、取引詳細を添えて
+          <!--email_off--><a href="mailto:contact@soulvirtues.org" class="text-yellow-400 underline font-mono">contact@soulvirtues.org</a><!--/email_off-->
+          までご連絡ください。確認された技術的不具合による返金申請は1営業日以内に Waffo Pancake へ提出され、返金時期および最終的な処理は Waffo Pancake の購入者保護ポリシーに従います。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">7. 有料コンテンツの使用許諾</h2>
+        <p>
+          ご購入により、お客様は有料レポートを自身の私的利用のために閲覧・保持するための、個人的・非独占的・譲渡不可のライセンスを取得します。当方の事前の書面による許可なく、有料レポートの全部または一部を再販売、再配布、再公開、または商業利用することはできません。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">8. AI 生成コンテンツに関する開示</h2>
+        <p>
+          スコアおよび回答記録は、お客様の実際の回答からプログラムコードによって計算されます。パーソナライズされた解釈、振り返りワーク、および7日間プランは、お支払いの確認およびチェックアウト時のご同意後に DeepSeek によって生成されます。正常に生成された結果はガイドとともに保存されます。生成に失敗した場合はその旨が表示され、規定回数まで再試行されます。あらかじめ用意されたワークブックテキストを完了済みの AI 解釈として表示することはありません。これ以前のご購入分については、個別の回答を AI へ送信する前に別途同意が必要です。AI の文章には不正確な記述や一般的な表現が含まれる場合があり、専門的な評価ではありません。すべてのコンテンツは娯楽および自己省察のみを目的としています。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">9. ユーザーの行為および適正利用</h2>
+        <p>
+          お客様は、本ウェブサイトを不正使用したり、不正アクセスを試みたり、ウェブサーバーを妨害したり、自動化されたスクレイピングや不正なトラフィック生成を実行したり、決済機構を回避したり、悪意のあるコードを配布したりしないことに同意するものとします。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">10. 期間、停止および終了</h2>
+        <p>
+          本利用規約は、お客様が本ウェブサイトを利用している間有効です。お客様が本規約のいずれかの条項に違反した場合、または不正行為、無断のスクレイピング、もしくは濫用行為に関与した場合、当方は事前の通知なく本ウェブサイトへのアクセスを直ちに停止・終了し、IP アドレスを遮断し、保留中のデジタル配信セッションを取り消し、または法的措置を講じる権利を留保します。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">11. 知的財産権およびファントリビュートに関する免責事項</h2>
+        <p>
+          本ウェブサイトはファンが作成した独立したインタラクティブプロジェクトであり、Toby Fox 氏または原作の権利者と提携関係にあるものではなく、許諾、後援、承認を受けたものでもありません。有料商品は、7つの美徳の哲学およびレトロなピクセル表現に着想を得てアルゴリズムにより生成された当方独自の自己省察テキストであり、公式のゲーム商品ではなく、公式のゲームアセットやデータは一切含まれていません。Undertale は各権利者の商標であり、本サイトでの言及は識別およびファントリビュートの目的のみによるものです。改編された IPIP 素材は、<a href="/ja/method/" class="text-cyan-300 underline">判定方法ガイド</a>に記載されているパブリックドメインの出典に基づいています。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">12. 保証の否認および責任の制限</h2>
+        <p>
+          本ウェブサイトおよびそのデジタルレポートは "AS IS"（現状のまま）および "AS AVAILABLE"（提供可能な範囲）で提供され、いかなる種類の保証も付されません。制作者は、いかなる場合においても、本クイズまたはその振り返りレポートの利用から生じる間接的、派生的、または付随的損害について一切の責任を負わないものとします。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">13. 準拠法および紛争解決</h2>
+        <p>
+          有料レポートのご購入は、Waffo Pancake を法的販売者とする取引であり、チェックアウト時に Waffo Pancake が提示する規約およびお客様に適用される強行的な消費者保護法が当該取引に適用されます。その他のすべての事項について、本規約は中国本土を拠点とする独立した制作者によって運営されており、お客様の居住国における強行的な消費者の権利を損なうことなく、運営者の主たる事業所在地の法律に準拠するものとします。正式な紛争手続きを進める前に、誠意をもって解決を図るため、まずは
+          <!--email_off--><a href="mailto:contact@soulvirtues.org" class="text-yellow-400 underline font-mono">contact@soulvirtues.org</a><!--/email_off-->
+          までご連絡ください。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-white mb-2">14. お問い合わせおよびサポート</h2>
+        <p>
+          本規約、デジタル注文、請求、または技術的なサポートに関するお問い合わせは、以下までご連絡ください：
+          <!--email_off--><a href="mailto:contact@soulvirtues.org" class="text-yellow-400 underline font-mono">contact@soulvirtues.org</a><!--/email_off-->
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

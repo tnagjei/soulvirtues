@@ -1,0 +1,84 @@
+---
+// input: None (static Japanese About page translated directly from src/pages/about.astro)
+// output: Japanese About page detailing project mission, fan-made tribute, and privacy philosophy
+// pos: src/pages/ja/about/index.astro（更新规则：文件变更需同步本注释与所属目录 README）
+
+import Layout from '../../../layouts/Layout.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://soulvirtues.org/ja/about/#webpage",
+  "url": "https://soulvirtues.org/ja/about/",
+  "name": "私たちについて - Soul Virtues Extractor",
+  "description": "Soul Virtues Extractor について、私たちの使命、ファントリビュートの背景、プライバシーを最優先にしたオープンなWebツールへの取り組みをご紹介します。",
+  "inLanguage": "ja",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://soulvirtues.org/#website",
+    "name": "Soul Virtues Extractor",
+    "url": "https://soulvirtues.org/"
+  }
+};
+---
+
+<Layout
+  title="私たちについて - Soul Virtues Extractor"
+  description="Soul Virtues Extractor について、私たちの使命、ファントリビュートの背景、プライバシーを最優先にしたオープンなWebツールへの取り組みをご紹介します。"
+  canonicalUrl="https://soulvirtues.org/ja/about/"
+  structuredData={structuredData}
+  lang="ja"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <div class="mb-10 text-center">
+      <h1 class="text-3xl sm:text-5xl font-black text-white font-mono mb-4">Soul Virtues Extractor について</h1>
+      <p class="text-gray-400 text-sm max-w-xl mx-auto">
+        日々の振り返りのための独立したファンプロジェクトです。透明性のある質問、無料の結果表示、Undertale に着想を得た演出でお届けします。
+      </p>
+    </div>
+
+    <div class="pixel-card p-6 sm:p-10 space-y-8 text-gray-300 text-sm leading-relaxed">
+      <div>
+        <h2 class="text-xl font-bold text-white font-mono mb-3 text-red-400">私たちの使命</h2>
+        <p>
+          Soul Virtues Extractor は、7つのテーマに沿って楽しく自分を見つめ直せるクイズを提供するために制作されました。オンラインテストの多くが人の性格を単純な単一のラベルに当てはめがちなのに対し、私たちは、人は人生のさまざまな場面で輝く複数の美徳によって豊かに構成されていると考えています。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white font-mono mb-3 text-cyan-400">このサイトの運営者</h2>
+        <p>soulvirtues.org は、Tangjei が独立したファンプロジェクトとして運営・維持しています。文章作成、翻訳、ソフトウェア開発の一部では AI ツールの支援を受けていますが、質問項目、出典台帳、採点方向、製品説明はあわせて確認を行っています。当サイトは心理学の専門資格や臨床的妥当性を主張するものではありません。</p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white font-mono mb-3 text-cyan-400">質問と判定方法</h2>
+        <p>V2 の質問バンクは、パブリックドメインの IPIP（International Personality Item Pool）の56項目を改編し、独自に作成した「ケツイ（Determination）」の10項目を加えた構成です。各項目は1つのテーマに属し、順転項目（direct scoring）または逆転項目（reverse scoring）として採点されます。各テーマの定義や 0〜100 の表示形式はこのサイト独自の設計であり、公式の IPIP 7因子尺度ではありません。<a href="/ja/method/" class="text-cyan-300 underline">すべての出典と採点方法を確認する。</a></p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white font-mono mb-3 text-amber-400">ファントリビュートと着想の背景</h2>
+        <p class="mb-3">
+          本プロジェクトは、Toby Fox 氏が制作した名作インディーゲーム『<em>Undertale</em>』の豊かなテーマと7つの人間のソウルカラー、ならびに Soul Virtues を題材に発展したファンメイドの診断モデルに着想を得た、独立したファン制作作品です。
+        </p>
+        <p>
+          『<em>Undertale</em>』は Toby Fox 氏によって制作されました。当ウェブサイトは独立したファンプロジェクトであり、Toby Fox 氏または原作ゲームの制作者と提携関係にあるものではなく、後援や承認を受けたものでもありません。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white font-mono mb-3 text-emerald-400">プライバシーと透明性</h2>
+        <p>
+          私たちはユーザーのプライバシーを尊重しています。66問のテストにおける採点とカード生成は、お使いのブラウザ内で実行されます。個々の回答、スコア、特質の結果は Analytics（アクセス解析）イベントに含まれません。利用状況の限定的な統計把握のために Analytics と Clarity を使用していますが、Clarity はクイズをホストする5言語のホームページでは読み込まれません。広告およびこれらのサービスは、<a href="/ja/privacy/" class="text-cyan-300 underline">プライバシーポリシー</a>で説明しているとおり Cookie やリクエストメタデータを処理する場合があります。ご提案は、ユーザー自身が送信を選択した場合にのみフィードバックサービスへ送られます。
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white font-mono mb-3 text-cyan-400">お問い合わせ・フィードバック</h2>
+        <p>
+          コミュニティからのご提案、フィードバック、ご質問を歓迎しています。サイト運営者へのお問い合わせ先は以下のとおりです：
+          <!--email_off--><a href="mailto:contact@soulvirtues.org" class="text-cyan-400 underline font-mono">contact@soulvirtues.org</a><!--/email_off-->
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

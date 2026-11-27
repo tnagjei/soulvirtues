@@ -6,4 +6,9 @@
 
 ## Files
 - index.astro：含公开计分示例入口并去掉重复简介的日文版首页，包含日文全量 66 题测试、Undertale 官方对齐专有名词科普与 FAQ
+- soul-colors/index.astro：日语版 /ja/soul-colors/ 薄路由，渲染 SoulColorsPageJa 组件
+- about/index.astro：日语直译版「私たちについて」页面
+- contact/index.astro：日语直译版「お問い合わせ」页面
+- privacy/index.astro：日语直译版「プライバシーポリシー」页面
+- terms/index.astro：日语直译版「利用規約」页面
 
