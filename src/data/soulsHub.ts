@@ -103,6 +103,7 @@ export const SOULS_HUB_COPY: Record<Locale, SoulsHubCopy> = {
     tableHeaders: { color: 'Color', trait: 'Rasgo', meaning: 'Qué significa', detail: 'Detalle' },
     sectionWhatTitle: '¿Qué son las 7 Almas de Undertale?',
     sectionWhatBody: [
+      "<h3>Las 7 almas humanas en el juego: nombre y color</h3><p>En Undertale, los siete almas humanas se identifican por su color. Estos son los nombres y colores que aparecen en el juego:</p><ul><li>Roja — Determinación</li><li>Naranja — Valentía</li><li>Amarilla — Justicia</li><li>Verde — Amabilidad</li><li>Cian — Paciencia</li><li>Azul — Integridad</li><li>Morada — Perseverancia</li></ul><p>El juego asocia cada color con un rasgo mediante el Juego de Pelota de Snowdin y los objetos de cada humano. La Determinación se vincula además con la capacidad de SAVE y de seguir tras la muerte. Esta guía usa esos colores como tema de reflexión; no afirma que un color determine la personalidad de quien juega.</p>",
       "El juego de pelota de Snowdin nombra Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia. El juego no nombra explícitamente la Determinación como rasgo oficial del Alma roja.",
       "Las definiciones cotidianas pertenecen al marco de reflexión de este sitio. Los colores y las mecánicas del juego no establecen el perfil psicológico de un jugador.",
     ],
@@ -176,6 +177,7 @@ export const SOULS_HUB_COPY: Record<Locale, SoulsHubCopy> = {
     tableHeaders: { color: 'Cor', trait: 'Traço', meaning: 'O que significa', detail: 'Detalhes' },
     sectionWhatTitle: 'O que são as 7 Almas de Undertale?',
     sectionWhatBody: [
+      "<h3>As 7 almas humanas no jogo: nome e cor</h3><p>Em Undertale, as sete almas humanas são identificadas pela sua cor. Estes são os nomes e as cores que aparecem no jogo:</p><ul><li>Vermelha — Determinação</li><li>Laranja — Bravura</li><li>Amarela — Justiça</li><li>Verde — Bondade</li><li>Ciano — Paciência</li><li>Azul — Integridade</li><li>Roxa — Perseverança</li></ul><p>O jogo associa cada cor a um traço por meio do Jogo de Bola de Snowdin e dos itens de cada humano. A Determinação também está ligada à capacidade de SALVAR e continuar após a morte. Este guia usa essas cores como tema de reflexão; não afirma que uma cor determine a personalidade de quem joga.</p>",
       "O jogo de bola de Snowdin nomeia Bravura, Justiça, Bondade, Paciência, Integridade e Perseverança. O jogo não nomeia explicitamente a Determinação como traço oficial da Alma vermelha.",
       "As definições cotidianas pertencem à estrutura de reflexão deste site. As cores e mecânicas do jogo não estabelecem o perfil psicológico de um jogador.",
     ],
