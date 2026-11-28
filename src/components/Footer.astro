@@ -32,14 +32,14 @@ const soulsPrefix = lang === 'en' ? '/souls' : `/${lang}/souls`;
 const legalPath = (path: string) => (lang === 'ja' ? `/ja${path}` : path);
 const rawCurrentPath = Astro.url.pathname.replace(/^\/(ja|es|pt|ru)(?=\/|$)/, '') || '/';
 const currentPath = rawCurrentPath.replace(/\/?$/, '/');
-const UNLOCALIZED_ROUTES = new Set(['/about/', '/contact/', '/privacy/', '/terms/']);
-const isUnlocalized = UNLOCALIZED_ROUTES.has(currentPath) || currentPath === '/soul-colors/';
+const EN_JA_ONLY_ROUTES = new Set(['/about/', '/contact/', '/privacy/', '/terms/']);
+const isEnJaOnlyRoute = EN_JA_ONLY_ROUTES.has(currentPath) || currentPath === '/soul-colors/';
 
 const englishPath = currentPath;
 const japanesePath = currentPath === '/' ? '/ja/' : `/ja${currentPath}`;
-const spanishPath = isUnlocalized ? '/es/' : `/es${currentPath === '/' ? '/' : currentPath}`;
-const portuguesePath = isUnlocalized ? '/pt/' : `/pt${currentPath === '/' ? '/' : currentPath}`;
-const russianPath = isUnlocalized ? '/ru/' : `/ru${currentPath === '/' ? '/' : currentPath}`;
+const spanishPath = isEnJaOnlyRoute ? '/es/' : `/es${currentPath === '/' ? '/' : currentPath}`;
+const portuguesePath = isEnJaOnlyRoute ? '/pt/' : `/pt${currentPath === '/' ? '/' : currentPath}`;
+const russianPath = isEnJaOnlyRoute ? '/ru/' : `/ru${currentPath === '/' ? '/' : currentPath}`;
 ---
 
 <footer class="bg-black border-t-2 border-white text-gray-400 text-sm mt-20">

@@ -31,6 +31,9 @@ const soulWord = { en: 'SOUL', ja: 'タマシイ', es: 'Alma', pt: 'Alma', ru: '
 const langPrefix = lang === 'en' ? '' : `/${lang}`;
 const pagePath = `${langPrefix}/souls/${soulDetail.slug}/`;
 const pageUrl = `${siteUrl}${pagePath}`;
+const soulColorsLinkLabel = lang === 'ja'
+  ? `${soulDetail.colorName}のソウルカラー診断`
+  : `${soulDetail.colorName.toLowerCase()} soul color test`;
 const homeUrl = `${siteUrl}${langPrefix}/`;
 const soulsHubUrl = `${siteUrl}${langPrefix}/souls/`;
 const soulsHubPath = `${langPrefix}/souls/`;
@@ -276,7 +279,7 @@ const structuredData = {
           {soulDetail.labels.ctaDesc}
         </p>
       <p class="text-xs sm:text-sm text-gray-300 max-w-2xl mx-auto mb-6">
-        <a href={lang === 'ja' ? '/ja/soul-colors/' : '/soul-colors/'} class="text-cyan-300 underline">{soulDetail.colorName.toLowerCase()} soul color test</a>
+        <a href={lang === 'ja' ? '/ja/soul-colors/' : '/soul-colors/'} class="text-cyan-300 underline">{soulColorsLinkLabel}</a>
       </p>
         <a
           href={testAnchor}
