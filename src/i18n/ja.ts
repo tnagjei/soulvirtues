@@ -78,7 +78,7 @@ export const JA_QUESTIONS: QuestionItem[] = getQuestions('ja');
 
 export const jaTranslations: Translations = {
   locale: 'ja',
-  pageTitle: "Soul Virtues Extractor - 無料のUndertale魂の特質・ソウル診断(全66問)",
+  pageTitle: "性格診断｜Undertaleソウル66問テスト - Soul Virtues Extractor",
   pageDescription: "無料・全66問のUndertale（アンダーテール）魂の特質・ソウル診断テスト。あなたのタマシイの色とケツイ・ゆうき・せいぎ・やさしさ・にんたい・せいじつ・こんきの7つの美徳比率を完全測定。登録不要ですぐに診断できます。",
   heroBadge: "無料・全66問 魂の特質・ソウル診断",
   heroTitle: "SOUL VIRTUES",
