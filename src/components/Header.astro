@@ -1,6 +1,6 @@
 ---
 // input: lang ('en' | 'ja' | 'es' | 'pt' | 'ru')
-// output: Sticky pixel-styled top navigation bar with in-page smooth anchor routing, test starter, responsive mobile menu, and 5-language switcher. Desktop language dropdown opens on hover, click/tap (touch has no hover, FB-29) and keyboard (arrows/Escape) with aria-expanded state.
+// output: Sticky pixel-styled top navigation bar with in-page smooth anchor routing, locale-aware About link, test starter, responsive mobile menu, and 5-language switcher. Desktop language dropdown opens on hover, click/tap (touch has no hover, FB-29) and keyboard (arrows/Escape) with aria-expanded state.
 // pos: src/components/Header.astro (更新规则：文件变更需同步本注释与所属目录 README)
 
 import { getTranslations, locales, localeNames, type Locale } from '../i18n';
@@ -13,6 +13,7 @@ const { lang = 'en' } = Astro.props;
 const t = getTranslations(lang);
 
 const homeLink = lang === 'en' ? '/' : `/${lang}/`;
+const aboutLink = lang === 'ja' ? '/ja/about/' : '/about/';
 const testLink = lang === 'en' ? '/#test' : `/${lang}/#test`;
 const virtuesLink = lang === 'en' ? '/#virtues' : `/${lang}/#virtues`;
 const scoringLink = lang === 'en' ? '/#scoring' : `/${lang}/#scoring`;
@@ -23,7 +24,7 @@ const UNLOCALIZED_ROUTES = new Set(['/about/', '/contact/', '/privacy/', '/terms
 const isUnlocalized = UNLOCALIZED_ROUTES.has(currentPath) || currentPath === '/soul-colors/';
 
 const englishPath = currentPath;
-const japanesePath = isUnlocalized ? '/ja/' : `/ja${currentPath === '/' ? '/' : currentPath}`;
+const japanesePath = currentPath === '/' ? '/ja/' : `/ja${currentPath}`;
 const spanishPath = isUnlocalized ? '/es/' : `/es${currentPath === '/' ? '/' : currentPath}`;
 const portuguesePath = isUnlocalized ? '/pt/' : `/pt${currentPath === '/' ? '/' : currentPath}`;
 const russianPath = isUnlocalized ? '/ru/' : `/ru${currentPath === '/' ? '/' : currentPath}`;
@@ -49,7 +50,7 @@ const russianPath = isUnlocalized ? '/ru/' : `/ru${currentPath === '/' ? '/' : c
       <a href={virtuesLink} class="hover:text-amber-400 transition-colors">{t.nav.sevenVirtues}</a>
       <a href={scoringLink} class="hover:text-emerald-400 transition-colors">{t.nav.howItWorks}</a>
       <a href={faqLink} class="hover:text-cyan-400 transition-colors">{t.nav.faq}</a>
-      <a href="/about/" class="hover:text-purple-400 transition-colors">{t.nav.about}</a>
+      <a href={aboutLink} class="hover:text-purple-400 transition-colors">{t.nav.about}</a>
     </nav>
 
     <!-- Right Controls: Language Selector & CTA & Mobile Toggle -->
@@ -149,7 +150,7 @@ const russianPath = isUnlocalized ? '/ru/' : `/ru${currentPath === '/' ? '/' : c
       <a href={virtuesLink} class="mobile-nav-link text-gray-200 hover:text-amber-400 py-1">* {t.nav.sevenVirtues}</a>
       <a href={scoringLink} class="mobile-nav-link text-gray-200 hover:text-emerald-400 py-1">* {t.nav.howItWorks}</a>
       <a href={faqLink} class="mobile-nav-link text-gray-200 hover:text-cyan-400 py-1">* {t.nav.faq}</a>
-      <a href="/about/" class="mobile-nav-link text-gray-200 hover:text-purple-400 py-1">* {t.nav.about}</a>
+      <a href={aboutLink} class="mobile-nav-link text-gray-200 hover:text-purple-400 py-1">* {t.nav.about}</a>
     </nav>
 
     <!-- Mobile Language Switcher (2x2 Grid) -->

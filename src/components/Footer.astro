@@ -1,6 +1,6 @@
 ---
 // input: lang ('en' | 'ja' | 'es' | 'pt' | 'ru')
-// output: Pixel-styled footer with localized trait and comparison-hub navigation, official email, disclaimer, language switcher, and friend links
+// output: Pixel-styled footer with localized trait, comparison-hub and legal navigation, official email, disclaimer, language switcher, and friend links
 // pos: src/components/Footer.astro (更新规则：文件变更需同步本注释与所属目录 README)
 
 import { getTranslations, type Locale } from '../i18n';
@@ -29,13 +29,14 @@ const comparisonHubLink = lang === 'en' ? '/compare/' : `/${lang}/compare/`;
 const scoringLink = lang === 'en' ? '/method/' : '/' + lang + '/method/';
 const faqLink = lang === 'en' ? '/#faq' : `/${lang}/#faq`;
 const soulsPrefix = lang === 'en' ? '/souls' : `/${lang}/souls`;
+const legalPath = (path: string) => (lang === 'ja' ? `/ja${path}` : path);
 const rawCurrentPath = Astro.url.pathname.replace(/^\/(ja|es|pt|ru)(?=\/|$)/, '') || '/';
 const currentPath = rawCurrentPath.replace(/\/?$/, '/');
 const UNLOCALIZED_ROUTES = new Set(['/about/', '/contact/', '/privacy/', '/terms/']);
 const isUnlocalized = UNLOCALIZED_ROUTES.has(currentPath) || currentPath === '/soul-colors/';
 
 const englishPath = currentPath;
-const japanesePath = isUnlocalized ? '/ja/' : `/ja${currentPath === '/' ? '/' : currentPath}`;
+const japanesePath = currentPath === '/' ? '/ja/' : `/ja${currentPath}`;
 const spanishPath = isUnlocalized ? '/es/' : `/es${currentPath === '/' ? '/' : currentPath}`;
 const portuguesePath = isUnlocalized ? '/pt/' : `/pt${currentPath === '/' ? '/' : currentPath}`;
 const russianPath = isUnlocalized ? '/ru/' : `/ru${currentPath === '/' ? '/' : currentPath}`;
@@ -114,10 +115,10 @@ const russianPath = isUnlocalized ? '/ru/' : `/ru${currentPath === '/' ? '/' : c
       <div>
         <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3 font-mono">{t.footer.legalTitle}</h4>
         <ul class="space-y-2 text-xs">
-          <li><a href="/about/" class="hover:text-white transition-colors">{t.footer.aboutLink}</a></li>
-          <li><a href="/privacy/" class="hover:text-white transition-colors">{t.footer.privacyLink}</a></li>
-          <li><a href="/terms/" class="hover:text-white transition-colors">{t.footer.termsLink}</a></li>
-          <li><a href="/contact/" class="hover:text-white transition-colors">{t.footer.contactLink}</a></li>
+          <li><a href={legalPath('/about/')} class="hover:text-white transition-colors">{t.footer.aboutLink}</a></li>
+          <li><a href={legalPath('/privacy/')} class="hover:text-white transition-colors">{t.footer.privacyLink}</a></li>
+          <li><a href={legalPath('/terms/')} class="hover:text-white transition-colors">{t.footer.termsLink}</a></li>
+          <li><a href={legalPath('/contact/')} class="hover:text-white transition-colors">{t.footer.contactLink}</a></li>
           <li><a href="https://soulvirtues.makethisbetter.dev" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">{t.footer.feedbackLink}</a></li>
         </ul>
       </div>

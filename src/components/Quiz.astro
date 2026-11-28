@@ -17,6 +17,7 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const t = getTranslations(lang);
+const legalPath = (path: string) => (lang === 'ja' ? `/ja${path}` : path);
 
 const questionsJson = JSON.stringify(t.questions);
 const soulsJson = JSON.stringify(t.souls);
@@ -553,7 +554,7 @@ const comparisonPairsJson = JSON.stringify(Object.fromEntries(
         <p class="text-lg font-mono font-bold text-yellow-300 mb-4">{t.pricing.paidPrice} · {t.pricing.paidBadge}</p>
         <label class="flex items-start gap-3 text-xs text-gray-300 leading-relaxed mb-5">
           <input id="checkout-consent" type="checkbox" class="mt-1 flex-none w-4 h-4" />
-          <span>{t.quizUI.checkout.consent} <a href="/terms/" class="underline">{t.footer.termsLink}</a> · <a href="/privacy/" class="underline">{t.footer.privacyLink}</a></span>
+          <span>{t.quizUI.checkout.consent} <a href={legalPath('/terms/')} class="underline">{t.footer.termsLink}</a> · <a href={legalPath('/privacy/')} class="underline">{t.footer.privacyLink}</a></span>
         </label>
         <button id="btn-checkout-waffo" type="button" class="w-full px-4 py-3 min-h-11 border-2 border-yellow-400 bg-yellow-400 hover:bg-yellow-300 text-black font-mono font-bold text-xs sm:text-sm leading-relaxed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           <span id="btn-checkout-spinner" class="hidden animate-spin">✦</span>
