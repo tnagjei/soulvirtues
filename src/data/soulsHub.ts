@@ -95,20 +95,18 @@ export const SOULS_HUB_COPY: Record<Locale, SoulsHubCopy> = {
     metaDescription: "Conoce las 7 almas de Undertale: color, rasgo y significado de cada una (Determinación, Valentía, Justicia y más). Guía completa, sin spoilers.",
     h1: 'Las 7 Almas de Undertale: Colores y Significado',
     lede: [
-      "Las 7 almas de Undertale son siete colores de SOUL —roja, naranja, amarilla, verde, cian, azul y morada—, cada una asociada por la comunidad a un rasgo: Determinación, Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia. El juego nunca confirma oficialmente esta correspondencia entre color y rasgo; es una lectura de la comunidad. Puedes <a href=\"/es/#test\" class=\"text-cyan-300 underline\">hacer el test en español</a> o <a href=\"/#test\" class=\"text-cyan-300 underline\">hacer el test en inglés</a>, y abrir la ficha de <a href=\"/es/souls/determination/\" class=\"text-cyan-300 underline\">cada alma</a> desde la tabla.",
-      "Esta guía reúne siete colores de Alma y los temas cotidianos usados por nuestro test. Seis nombres de virtudes aparecen en el Juego de Pelota de Snowdin; Rojo / Determinación es una interpretación habitual de la comunidad.",
-      "Usa la tabla para comparar colores y nuestras definiciones para la reflexión. Cada entrada enlaza a referencias del juego, objetos asociados, mecánicas de combate y ejercicios opcionales de escritura. Estos ejercicios no establecen la personalidad de los humanos caídos ni del jugador.",
+      "Las 7 almas de Undertale se distinguen por su color: rojo, naranja, amarillo, verde, cian, azul y morado.",
     ],
     breadcrumbHome: 'Inicio',
     tableHeaders: { color: 'Color', trait: 'Rasgo', meaning: 'Qué significa', detail: 'Detalle' },
     sectionWhatTitle: '¿Qué son las 7 Almas de Undertale?',
     sectionWhatBody: [
       "<h3>Las 7 almas humanas en el juego: nombre y color</h3><p>En Undertale, los siete almas humanas se identifican por su color. Estos son los nombres y colores que aparecen en el juego:</p><ul><li>Roja — Determinación</li><li>Naranja — Valentía</li><li>Amarilla — Justicia</li><li>Verde — Amabilidad</li><li>Cian — Paciencia</li><li>Azul — Integridad</li><li>Morada — Perseverancia</li></ul><p>El juego asocia cada color con un rasgo mediante el Juego de Pelota de Snowdin y los objetos de cada humano. La Determinación se vincula además con la capacidad de SAVE y de seguir tras la muerte. Esta guía usa esos colores como tema de reflexión; no afirma que un color determine la personalidad de quien juega.</p>",
-      "El juego de pelota de Snowdin nombra Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia. El juego no nombra explícitamente la Determinación como rasgo oficial del Alma roja.",
-      "Las definiciones cotidianas pertenecen al marco de reflexión de este sitio. Los colores y las mecánicas del juego no establecen el perfil psicológico de un jugador.",
+      "El juego de pelota de Snowdin nombra Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia. La asociación del alma roja con la Determinación es una interpretación habitual de la comunidad.",
+      "Las definiciones cotidianas describen los temas de nuestro test de reflexión. Puedes <a href=\"/es/#test\" class=\"text-cyan-300 underline\">hacer el test en español</a> o <a href=\"/#test\" class=\"text-cyan-300 underline\">hacer el test en inglés</a>. Los colores y las mecánicas del juego no establecen el perfil psicológico de un jugador.",
     ],
-    sectionListTitle: 'Las 7 Almas y sus Colores',
-    sectionListSub: 'Color, rasgo y significado uno al lado del otro. Entra en cualquiera para ver la ficha completa.',
+    sectionListTitle: '¿Qué significa cada color de alma en Undertale?',
+    sectionListSub: 'Busca un color para ver su rasgo asociado. Cada ficha reúne referencias del juego, objetos y mecánicas de combate.',
     sectionHumanTitle: 'Almas Humanas y Modos de ALMA en Combate',
     sectionHumanBody: [
       'No confundas el color del alma de un humano con el modo de ALMA al que te obliga un jefe durante la batalla. Undyne vuelve tu ALMA verde para forzar el bloqueo, Mettaton la vuelve amarilla para darte un arma y Muffet la vuelve morada para restringirte a líneas horizontales.',
@@ -142,7 +140,7 @@ export const SOULS_HUB_COPY: Record<Locale, SoulsHubCopy> = {
       },
       {
         q: "¿Qué son las 7 almas de Undertale?",
-        a: "Las 7 almas de Undertale son siete colores de SOUL: roja, naranja, amarilla, verde, cian, azul y morada. La comunidad asocia cada color con un rasgo (Determinación, Valentía, Justicia, Amabilidad, Paciencia, Integridad y Perseverancia). El juego nunca confirma oficialmente esta correspondencia color–rasgo; es una lectura de la comunidad.",
+        a: "Las 7 almas de Undertale se distinguen por su color: rojo, naranja, amarillo, verde, cian, azul y morado. El juego de pelota de Snowdin nombra seis rasgos. Asociar el alma roja con la Determinación es una interpretación habitual de la comunidad.",
       },
       {
         q: "¿Qué significa el alma roja (Determinación)?",
