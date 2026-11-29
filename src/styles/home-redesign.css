@@ -1,0 +1,337 @@
+/*
+ * input: English homepage, quiz states and existing design tokens
+ * output: Homepage-only spectrum styling for the intro, quiz and reading sections
+ * pos: src/styles/home-redesign.css（更新规则：改动时同步目录 README 并核验手机布局）
+ */
+
+body:has(.soul-home) {
+  background: #0b0a0f;
+}
+
+body:has(.soul-home) > header {
+  background: #0b0a0ff5;
+  border-bottom: 1px solid #322933;
+}
+
+.soul-home {
+  --soul-paper: #f8f0ef;
+  --soul-muted: #c0b2bf;
+  --soul-line: #382f3a;
+  --soul-panel: #121015;
+  --soul-accent: #ff6779;
+  --soul-spectrum: linear-gradient(90deg,
+    var(--color-soul-red) 0 14.28%,
+    var(--color-soul-orange) 14.28% 28.57%,
+    var(--color-soul-yellow) 28.57% 42.85%,
+    var(--color-soul-green) 42.85% 57.14%,
+    var(--color-soul-cyan) 57.14% 71.42%,
+    var(--color-soul-blue) 71.42% 85.71%,
+    var(--color-soul-purple) 85.71% 100%);
+}
+
+.soul-home__hero {
+  padding: clamp(1.6rem, 4vw, 3.25rem) 1rem 1.6rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% -30%, #5a222c 0, transparent 68%),
+    radial-gradient(ellipse at 50% 0%, #25161e, transparent 80%);
+}
+
+.soul-home__heart {
+  width: clamp(2rem, 5vw, 3.25rem);
+  height: auto;
+  margin: 0 auto 0.9rem;
+  filter: drop-shadow(0 0 22px #ff324f70);
+  image-rendering: pixelated;
+}
+
+.soul-home__hero h1 {
+  max-width: 72rem;
+  margin: 0 auto;
+  color: var(--soul-paper);
+  font-size: clamp(2rem, 6.4vw, 5.25rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.soul-home__hero h1 span {
+  color: var(--soul-accent);
+}
+
+.soul-home__intro,
+.soul-home__note {
+  max-width: 59ch;
+  margin: 0.95rem auto 0;
+  color: var(--soul-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.soul-home__note {
+  max-width: 58ch;
+  font-size: 0.875rem;
+}
+
+.soul-home__start,
+.soul-home :is(#btn-intro-continue, #btn-start-fresh) {
+  min-height: 2.875rem;
+  padding: 0.65rem 1.25rem;
+  background: var(--soul-accent);
+  border: 1px solid var(--soul-accent);
+  color: #1a080d;
+  box-shadow: 3px 3px 0 #5e2531;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, transform 160ms ease-out;
+}
+
+.soul-home__start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.3rem;
+}
+
+.soul-home__start:hover,
+.soul-home :is(#btn-intro-continue, #btn-start-fresh):hover {
+  background: #ff98a4;
+  border-color: #ff98a4;
+  color: #1a080d;
+  transform: translateY(-2px);
+}
+
+.soul-home__start:focus-visible {
+  outline: 2px solid var(--soul-paper);
+  outline-offset: 4px;
+}
+
+.soul-home__quiz {
+  width: min(58rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: clamp(0.8rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--soul-line);
+  border-top: 3px solid transparent;
+  background:
+    linear-gradient(var(--soul-panel), var(--soul-panel)) padding-box,
+    var(--soul-spectrum) border-box;
+  box-shadow: 0 24px 64px #0006;
+}
+
+.soul-home #quiz-root {
+  max-width: none;
+  margin: 0;
+}
+
+.soul-home #quiz-root > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.875rem;
+  margin-bottom: 0.65rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--soul-line);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.soul-home #quiz-root > div:first-child a {
+  flex: 0 1 auto;
+  width: auto;
+  color: var(--soul-muted);
+  text-underline-offset: 0.24em;
+}
+
+.soul-home #quiz-root > div:first-child a:hover {
+  color: var(--soul-paper);
+}
+
+.soul-home #quiz-root > div:first-child p {
+  flex-basis: 100%;
+}
+
+.soul-home #btn-open-settings {
+  min-height: 2.75rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--soul-line);
+  background: var(--soul-panel);
+  color: var(--soul-paper);
+  box-shadow: none;
+  letter-spacing: normal;
+  transition: border-color 160ms ease-out, color 160ms ease-out;
+}
+
+.soul-home #btn-open-settings:hover {
+  border-color: var(--soul-accent);
+}
+
+.soul-home #quiz-root > div:has(#btn-open-settings) {
+  padding-inline: 0;
+}
+
+.soul-home #quiz-root > div:has(#btn-open-settings) .animate-pulse,
+.soul-home #btn-intro-continue,
+.soul-home #btn-start-fresh > span {
+  animation: none;
+}
+
+.soul-home :is(#quiz-intro, #quiz-start, #dialogue-box, #answers-box) {
+  background: #0c0b0f;
+  border: 1px solid var(--soul-line);
+}
+
+.soul-home #quiz-intro {
+  min-height: 15rem;
+  background: radial-gradient(ellipse at 50% 100%, #22121d, #0c0b0f 68%);
+}
+
+.soul-home #quiz-intro > div:first-child {
+  bottom: 7.25rem;
+}
+
+.soul-home #btn-intro-continue {
+  padding-inline: 1rem;
+}
+
+.soul-home #btn-skip-intro {
+  min-height: 2.75rem;
+}
+
+.soul-home__guide > section {
+  width: min(65rem, calc(100% - 2rem));
+  max-width: none;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  border-color: var(--soul-line);
+}
+
+.soul-home__guide h2 {
+  max-width: 32ch;
+  color: var(--soul-paper);
+  font-size: clamp(1.625rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.soul-home__guide .text-center > h2 {
+  margin-inline: auto;
+}
+
+.soul-home__guide :is(p, li, summary) {
+  color: var(--soul-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.soul-home__guide :is(.pixel-card-sub, .pixel-card) {
+  background: transparent;
+  border-color: var(--soul-line);
+  box-shadow: none;
+}
+
+.soul-home__guide section:not(#pricing) > .pixel-card {
+  padding: 0;
+  border: 0;
+}
+
+.soul-home__guide .pixel-card-sub {
+  padding-inline: 0;
+  border-width: 1px 0 0;
+}
+
+.soul-home__guide details.pixel-card-sub {
+  padding-block: 0;
+  margin-top: 0;
+}
+
+.soul-home__guide details summary {
+  min-height: 3.25rem;
+  align-content: center;
+  color: var(--soul-paper);
+}
+
+.soul-home__guide details p {
+  padding-block: 0.6rem 1.1rem;
+  margin: 0;
+}
+
+.soul-home__traits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.soul-home__traits .pixel-card-sub {
+  border-top-color: color-mix(in srgb, var(--soul-color) 50%, var(--soul-line));
+}
+
+.soul-home__traits .pixel-card-sub:last-child {
+  grid-column: 1 / -1;
+}
+
+.soul-home__traits blockquote {
+  max-width: 60ch;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.soul-home__traits .pixel-card-sub p {
+  max-width: 64ch;
+}
+
+.soul-home__traits .pixel-card-sub a span[style] {
+  display: block;
+  width: fit-content;
+  margin-top: 0.35rem;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: color-mix(in srgb, var(--soul-color) 55%, var(--soul-paper)) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: lowercase;
+}
+
+.soul-home__traits .pixel-card-sub a > div > span,
+.soul-home__traits .pixel-card-sub > div:last-child > a {
+  color: color-mix(in srgb, var(--soul-color) 60%, white) !important;
+}
+
+.soul-home__traits .pixel-card-sub > div:last-child > a {
+  font-size: 0.875rem !important;
+}
+
+.soul-home__guide #pricing .pixel-card {
+  background: var(--soul-panel);
+}
+
+@media (max-width: 640px) {
+  .soul-home__hero h1 span {
+    display: block;
+  }
+
+  .soul-home__quiz {
+    width: calc(100% - 1.5rem);
+  }
+
+  .soul-home #quiz-root > div:first-child a {
+    flex: 1 1 8rem;
+  }
+
+  .soul-home__traits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soul-home__start,
+  .soul-home :is(#btn-intro-continue, #btn-start-fresh, #btn-open-settings) {
+    transition: none;
+  }
+}

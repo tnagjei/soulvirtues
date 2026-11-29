@@ -12,6 +12,7 @@ import AdsterraBanner300x250 from '../components/AdsterraBanner300x250.astro';
 import { SOUL_CODES, SOUL_SLUGS_BY_CODE } from '../data/souls';
 import { SOULS_HUB_COPY } from '../data/soulsHub';
 import { getTranslations } from '../i18n';
+import '../styles/home-redesign.css';
 
 const lang = 'en';
 const t = getTranslations(lang);
@@ -65,36 +66,27 @@ const structuredData = {
   structuredData={structuredData}
   lang={lang}
 >
- <!-- Hero Section -->
- <section class="relative pt-12 pb-8 px-4 sm:px-6 text-center max-w-5xl mx-auto overflow-hidden">
-    <a
-      href="#test"
-      class="inline-flex items-center gap-2 px-3.5 py-1.5 min-h-[44px] bg-black border-2 border-red-500 hover:bg-red-500/10 active:translate-x-[1px] active:translate-y-[1px] shadow-[3px_3px_0px_rgba(239,68,68,0.35)] text-red-400 text-xs font-mono font-semibold tracking-wider uppercase mb-6 cursor-pointer transition-colors"
-      aria-label={t.heroBadge}
-    >
-      <span class="w-2 h-2 rounded-full bg-red-500 animate-ping pointer-events-none"></span>
-      <span>{t.heroBadge}</span>
-    </a>
+<div class="soul-home">
+  <section class="soul-home__hero">
+    <img src="/logo.webp" width="52" height="52" alt="" class="soul-home__heart" />
 
     <h1 class="text-3xl sm:text-6xl font-black text-white font-mono tracking-tight leading-tight mb-4">
       {t.heroTitle} <span class="text-red-500">{t.heroTitleHighlight}</span>
     </h1>
 
-    <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed mb-6 font-sans" set:html={t.heroSubtitle}>
-    </p>
-
-    <p class="text-xs sm:text-sm text-gray-400 max-w-2xl mx-auto mb-2 leading-normal">
-      {t.heroNote}
-    </p>
+    <p class="soul-home__intro" set:html={t.heroSubtitle}></p>
+    <a class="soul-home__start" href="#test">{t.pricing.freeCta}</a>
+    <p class="soul-home__note">{t.heroNote}</p>
   </section>
 
   <!-- Interactive Quiz Component -->
-  <section id="test" class="px-4 sm:px-6 scroll-mt-20">
+  <section id="test" class="soul-home__quiz scroll-mt-20" aria-label={t.quizUI.title}>
     <Quiz lang={lang} />
   </section>
 
   <AdsterraBanner300x250 />
 
+  <div class="soul-home__guide">
   <!-- Section 1: What Is the Soul Virtues Extractor? -->
   <section class="py-16 px-4 sm:px-6 max-w-5xl mx-auto border-t border-gray-800/80">
     <div class="prose prose-invert max-w-none">
@@ -226,7 +218,7 @@ const structuredData = {
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="soul-home__traits">
       {SOUL_CODES.map((code) => (
         <SoulCard soul={t.souls[code]} />
       ))}
@@ -331,4 +323,6 @@ const structuredData = {
 
     <FAQ faqs={t.faq.items} />
   </section>
+  </div>
+</div>
 </Layout>
