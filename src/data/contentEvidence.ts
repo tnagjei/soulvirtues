@@ -60,6 +60,28 @@ export const SOUL_REFLECTION_PROMPTS = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
+// 英文 /souls/determination/ 页专属补稿（2026-12-04 已批）：首段边界定义句 + 3 条 FAQ。
+// 只在英文 determination 页渲染，不写入 SOUL_DETAILS，避免被各语种页面继承。
+export const DETERMINATION_PAGE_EXTRAS = {
+  boundaryNote:
+    'If you searched for "undertale the realm below determination soul", this page treats the Determination SOUL as a fan interpretation about persistence and SAVE. Undertale does not confirm it as an official red-SOUL trait, and this page does not cover in-game item locations, drops, or walkthroughs.',
+  faqHeading: 'Determination SOUL FAQ',
+  faqs: [
+    {
+      q: 'Is this a guide to getting the Determination SOUL in Undertale: The Realm Below?',
+      a: 'No. This page explains the red SOUL trait and how the reflection quiz uses it; it does not cover in-game items, drops, or walkthroughs.',
+    },
+    {
+      q: 'Does Undertale officially confirm Determination as the red SOUL trait?',
+      a: 'No. The game links Determination with human SOUL persistence and SAVE, but the red-trait label is a fan interpretation, not an official statement.',
+    },
+    {
+      q: 'What does the Determination theme measure in this quiz?',
+      a: 'It is a self-reported theme about choosing a goal and recommitting after a setback. It is not a psychological assessment or a ranking.',
+    },
+  ],
+};
+
 export function getContentReferences(slugs: string[]) {
   const references = [
     { title: 'Undertale Wiki — Eight humans: SOUL traits, items and modes', url: 'https://undertale.wiki/w/Eight_humans' },

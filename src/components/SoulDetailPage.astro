@@ -11,7 +11,7 @@ import { getLocalizedSoulDetails } from '../data/soulDetailsI18n';
 import { getComparisonsForSoul } from '../data/soulComparisons';
 import { SOULS_HUB_COPY } from '../data/soulsHub';
 import { SOUL_MEANING } from '../data/soulMeaning';
-import { CONTENT_READING_COPY, SOUL_REFLECTION_PROMPTS, getContentReferences } from '../data/contentEvidence';
+import { CONTENT_READING_COPY, SOUL_REFLECTION_PROMPTS, getContentReferences, DETERMINATION_PAGE_EXTRAS } from '../data/contentEvidence';
 import type { Locale } from '../i18n';
 import { ASSESSMENT_COPY, TRAIT_READING } from '../data/assessmentContent';
 import { QUESTION_BANK } from '../data/questions';
@@ -47,6 +47,8 @@ const meaningBody = meaningCopy.bySlug[soulDetail.slug] ?? '';
 const evidenceCopy = CONTENT_READING_COPY[lang];
 const reflection = SOUL_REFLECTION_PROMPTS[lang][soulDetail.slug];
 const references = getContentReferences([soulDetail.slug]);
+// 英文 determination 页专用补稿（边界句 + 3 FAQ）；其他语种与其他灵魂页为 undefined
+const pageExtra = lang === 'en' && soulDetail.slug === 'determination' ? DETERMINATION_PAGE_EXTRAS : undefined;
 const testAnchor = `${langPrefix}/#test`;
 const virtuesAnchor = `${langPrefix}/#virtues`;
 
@@ -163,6 +165,11 @@ const structuredData = {
           <p class="text-sm sm:text-base text-gray-200 leading-relaxed">
             {meaningBody}
           </p>
+          {pageExtra && (
+            <p class="text-sm sm:text-base text-gray-200 leading-relaxed mt-4">
+              {pageExtra.boundaryNote}
+            </p>
+          )}
         </section>
       )}
 
@@ -261,6 +268,20 @@ const structuredData = {
       </aside>
 
       <AdsterraBanner300x250 />
+
+      {pageExtra && (
+        <section class="pixel-card-sub p-6 sm:p-8 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-white font-mono">
+            {pageExtra.faqHeading}
+          </h2>
+          {pageExtra.faqs.map((item) => (
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-white font-mono mb-2">{item.q}</h3>
+              <p class="text-sm text-gray-300 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </section>
+      )}
 
       <aside id="content-sources" class="border-2 border-cyan-800 bg-black p-5 sm:p-7">
         <h2 class="text-lg font-bold text-cyan-300 font-mono mb-3">{evidenceCopy.sourcesTitle}</h2>
