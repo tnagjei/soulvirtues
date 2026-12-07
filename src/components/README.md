@@ -12,6 +12,7 @@
 - SoulCard.astro：七种灵魂特质单卡展示组件，非英文详情链接使用对应语言的导航文案
 - SoulColorsPage.astro：英文版 /soul-colors/ 落地页组件，集成 66 题测试、7色表格、FAQ 与单源 JSON-LD
 - SoulColorsPageJa.astro：日语版 /ja/soul-colors/ ソウルカラー診断落地页组件，复用 Quiz（lang="ja"）与 FAQ，含7色对照表、特质与对比说明及 WebPage + FAQPage 结构化数据
+- LoveLanguageQuiz.astro：/love-language-test/ 30 题五点量表互动测验组件，含本地进度保存、反向题计分、五维独立排名与并列/中性展示、1080×1350 PNG 结果卡下载分享、30 题答案回顾及可选报告占位说明
 - SoulDetailPage.astro：带核查来源、本特质题目/计分方向、五语言记录练习与独立反思示例的七大单特质响应式 SEO 落地页组件，含本地化灵魂术语、同人解释标签、专属装备、战斗机制与测验回流 CTA；面包屑与底部入口均指向对应语言的 /souls/
 - SoulsHubPage.astro：七大灵魂汇总页组件（/souls/ 及四种语言子路由），含七色清单对比表、特质卡片、人类灵魂与战斗模式辨析、最强灵魂辨析、FAQ 与证据边界说明，输出 BreadcrumbList + CollectionPage + ItemList + FAQPage 结构化数据
 - SoulComparisonPage.astro：带来源链接与两侧实用反思示例的6组双特质共用页面组件，含返回本地化对比汇总页、两侧特质详情和测试入口的链接，分离游戏事实与站点解释；面包屑结构化数据补全对比汇总层级，颜色标签随语言切换

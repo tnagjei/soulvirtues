@@ -53,8 +53,9 @@ const hrefPt = `${siteUrl}/pt${baseRel === '/' ? '/' : baseRel}`;
 const hrefRu = `${siteUrl}/ru${baseRel === '/' ? '/' : baseRel}`;
 const hrefDefault = `${siteUrl}${baseRel}`;
 const isSoulColorsPage = baseRel === "/soul-colors/";
+const isEnglishOnly = baseRel === "/love-language-test/";
 // 答题操作和动态结果不进入会话录屏；其余静态内容页保留现有统计。
-const isQuizPage = baseRel === "/";
+const isQuizPage = baseRel === "/" || baseRel === "/love-language-test/";
 ---
 
 <!doctype html>
@@ -97,7 +98,12 @@ const isQuizPage = baseRel === "/";
     </script>
 
     <!-- Multilingual Hreflang SEO Tags -->
-    {isSoulColorsPage || isUnlocalized ? (
+    {isEnglishOnly ? (
+      <>
+        <link rel="alternate" hreflang="en" href={hrefEn} />
+        <link rel="alternate" hreflang="x-default" href={hrefDefault} />
+      </>
+    ) : isSoulColorsPage || isUnlocalized ? (
       <>
         <link rel="alternate" hreflang="en" href={hrefEn} />
         <link rel="alternate" hreflang="ja" href={hrefJa} />

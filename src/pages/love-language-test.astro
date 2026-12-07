@@ -1,0 +1,182 @@
+---
+// input: LOVE_LANGUAGE_COPY, LOVE_LANGUAGE_CODES, LOVE_LANGUAGES, LOVE_LANGUAGE_QUESTIONS from src/data/loveLanguageQuiz.ts
+// output: English /love-language-test/ landing page with interactive 30-question quiz, scoring/method sections, internal links, WebPage JSON-LD, and static HTML FAQ
+// pos: src/pages/love-language-test.astro (更新规则：页面结构或文案变更需同步本注释、src/pages/README 与 loveLanguageQuiz.ts)
+
+import Layout from '../layouts/Layout.astro';
+import LoveLanguageQuiz from '../components/LoveLanguageQuiz.astro';
+import FAQ from '../components/FAQ.astro';
+import {
+  LOVE_LANGUAGE_CODES,
+  LOVE_LANGUAGE_COPY,
+  LOVE_LANGUAGE_QUESTIONS,
+  LOVE_LANGUAGES,
+} from '../data/loveLanguageQuiz';
+
+const copy = LOVE_LANGUAGE_COPY;
+const pageUrl = 'https://soulvirtues.org/love-language-test/';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: copy.title,
+      description: copy.description,
+      inLanguage: 'en',
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'Soul Virtues Extractor',
+        url: 'https://soulvirtues.org/',
+      },
+    },
+  ],
+};
+
+const groupedQuestions = LOVE_LANGUAGE_CODES.map(code => ({
+  meta: LOVE_LANGUAGES[code],
+  items: LOVE_LANGUAGE_QUESTIONS.filter(q => q.language === code),
+}));
+---
+
+<Layout
+  title={copy.title}
+  description={copy.description}
+  canonicalUrl={pageUrl}
+  structuredData={structuredData}
+  lang="en"
+>
+  <article class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+    <!-- Section 1: Test entry -->
+    <header class="space-y-5">
+      <h1 class="text-3xl sm:text-5xl font-black text-white font-mono tracking-tight leading-tight">
+        {copy.h1}
+      </h1>
+      <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-3xl">
+        {copy.entry.intro}
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          id="ll-entry-start-btn"
+          href="#test"
+          class="inline-flex min-h-12 items-center justify-center px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold font-mono text-xs sm:text-sm uppercase tracking-wider border-2 border-white shadow-[4px_4px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] transition-all"
+        >
+          {copy.entry.ctaLabel}
+        </a>
+      </div>
+      <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+        {copy.entry.trustNote}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.entry.crossLinkPrefix}<a href={copy.entry.crossLinkHref} class="text-cyan-300 underline">{copy.entry.crossLinkAnchor}</a>{copy.entry.crossLinkSuffix}
+      </p>
+    </header>
+
+    <!-- Interactive 30-Question Quiz -->
+    <section id="test" class="scroll-mt-24" aria-label="Love Language Test">
+      <LoveLanguageQuiz />
+    </section>
+
+    <!-- Section 2: How the questions work -->
+    <section class="pixel-card-sub p-5 sm:p-7 space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono">
+        {copy.howItWorks.title}
+      </h2>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.howItWorks.intro}
+      </p>
+      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-gray-300">
+        {copy.howItWorks.scaleItems.map(item => <li>{item}</li>)}
+      </ol>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.howItWorks.p1}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.howItWorks.p2Prefix}<a href={copy.howItWorks.methodHref} class="text-cyan-300 underline">{copy.howItWorks.methodAnchor}</a>{copy.howItWorks.p2Suffix}
+      </p>
+
+      <details class="border border-gray-800 bg-black/70 p-4">
+        <summary class="cursor-pointer text-xs sm:text-sm font-mono font-bold text-cyan-300 py-1">
+          View all 30 everyday statements across the 5 love languages
+        </summary>
+        <div class="mt-4 space-y-5 text-xs sm:text-sm text-gray-300">
+          {groupedQuestions.map(group => (
+            <div>
+              <h3 class="font-mono font-bold mb-2" style={`color: ${group.meta.hex}`}>
+                {group.meta.name} ({group.items[0].number}–{group.items[group.items.length - 1].number})
+              </h3>
+              <ol class="space-y-1.5 pl-5 list-decimal" start={group.items[0].number}>
+                {group.items.map(q => (
+                  <li>
+                    {q.reverse && <strong class="text-amber-300 font-mono mr-1">[R]</strong>}
+                    <span>{q.q}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 3: What you see at the end -->
+    <section class="pixel-card-sub p-5 sm:p-7 space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono">
+        {copy.whatYouSee.title}
+      </h2>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.whatYouSee.p1}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.whatYouSee.p2}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.whatYouSee.p3Part1}<a href={copy.whatYouSee.soulsHref} class="text-cyan-300 underline">{copy.whatYouSee.soulsAnchor}</a>{copy.whatYouSee.p3Part2}<a href={copy.whatYouSee.colorsHref} class="text-cyan-300 underline">{copy.whatYouSee.colorsAnchor}</a>{copy.whatYouSee.p3Part3}
+      </p>
+      <p class="text-xs sm:text-sm text-gray-400 border-l-2 border-gray-700 pl-4 leading-relaxed">
+        {copy.whatYouSee.disclaimer}
+      </p>
+    </section>
+
+    <!-- Section 4: Free vs. optional report -->
+    <section class="pixel-card-sub p-5 sm:p-7 space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-white font-mono">
+        {copy.freeVsOptional.title}
+      </h2>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.freeVsOptional.p1}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.freeVsOptional.p2}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.freeVsOptional.p3}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.freeVsOptional.p4}
+      </p>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        {copy.freeVsOptional.p5Prefix}<a href={copy.freeVsOptional.compareHref} class="text-cyan-300 underline">{copy.freeVsOptional.compareAnchor}</a>{copy.freeVsOptional.p5Suffix}
+      </p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="pixel-card-sub p-5 sm:p-7">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-wide mb-5">
+        {copy.faqTitle}
+      </h2>
+      <FAQ faqs={[...copy.faq]} />
+    </section>
+  </article>
+
+  <script is:inline>
+    document.getElementById('ll-entry-start-btn')?.addEventListener('click', function (e) {
+      if (typeof window.startLoveLanguageQuiz === 'function') {
+        e.preventDefault();
+        window.startLoveLanguageQuiz();
+      }
+    });
+  </script>
+</Layout>

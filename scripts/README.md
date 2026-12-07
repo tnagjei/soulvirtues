@@ -26,7 +26,7 @@
 - update_sitemap_lastmod.py：按显式 URL 白名单更新手维护 sitemap 的 <lastmod>，打印每条 before/after 与最终日期分布，避免盲改；用法 `python3 scripts/update_sitemap_lastmod.py <url>...`
 - submit_indexnow.mjs：读取 public/ 下唯一的 IndexNow 密钥文件，自动扫描站点全部可索引路由并排除 /success/、404、本地截图与 GSC 报错目录，向 Bing/IndexNow 提交即时收录通知
 - fetch_clarity_data.mjs：读取环境变量或 macOS 钥匙串中的 Clarity API 密钥，拉取最近 1-3 天的整体、页面、页面×设备与页面×来源数据
-- audit_site_seo.mjs：验证 95 个可索引页面、独立 404、sitemap 路由一致性及综合 SEO 技术指标
+- audit_site_seo.mjs：验证 96 个可索引页面、独立 404、sitemap 路由一致性及综合 SEO 技术指标
 - seo_day15_review.mjs：上线第 15 天拉取 GSC 定稿数据、运行 crawl 与 index-coverage，并执行连续 3 天展示门禁；额度耗尽时保留 7 天重试
 - seo_day30_review.mjs：上线第 30 天运行 quick-wins 与 second-page，生成 Title、Meta、H2 人工复核建议；额度耗尽时保留 7 天重试
 - seo_weekly_watch.mjs：上线第 60 天后每周运行 technical-watch 与 decaying-pages，生成周报

@@ -20,4 +20,5 @@
 - 404.astro：Cloudflare Pages 使用的真实 404 页面，禁止索引并提供首页与测验返回入口
 - about.astro：与统计配置一致的隐私边界、关于我们、同人致敬说明与受 Cloudflare 改写保护的官方邮箱
 - contact.astro：联系方式、反馈渠道与受 Cloudflare 改写保护的官方邮箱
+- love-language-test.astro：英文独立测验页 /love-language-test/，含 30 题五类爱语互动测验、计分说明、回流内链、WebPage 结构化数据与静态 HTML FAQ
 

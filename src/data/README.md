@@ -27,3 +27,4 @@
 - soulColorsCopy.ts：英文版 /soul-colors/ 落地页文案与 FAQ 数据源
 - soulColorsCopyMeta.ts：灵魂代码到七色 slug 的映射工具
 - soulColorsCopyJa.ts：日文版 /ja/soul-colors/ 落地页文案、7色译名与 5 条单源 FAQ 数据
+- loveLanguageQuiz.ts：英文版 /love-language-test/ 30 题五点量表题库、独立 0–100 计分函数、本地存档编解码与同源页面/FAQ 文案

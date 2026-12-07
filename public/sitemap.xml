@@ -1087,5 +1087,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://soulvirtues.org/love-language-test/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://soulvirtues.org/love-language-test/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://soulvirtues.org/love-language-test/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
 

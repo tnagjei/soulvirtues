@@ -1,0 +1,1023 @@
+---
+// input: LOVE_LANGUAGE_QUESTIONS, LOVE_LANGUAGES, LOVE_LANGUAGE_COPY from src/data/loveLanguageQuiz.ts
+// output: Interactive 30-question five-point scale love language quiz with local storage, 0-100 scoring, tie/neutral handling, 1080x1350 PNG card export, answer review, and optional report notice
+// pos: src/components/LoveLanguageQuiz.astro (更新规则：测验交互、结果卡片或可选报告说明变更需同步本注释与 src/components/README.md)
+
+import {
+  LOVE_LANGUAGE_BANK_VERSION,
+  LOVE_LANGUAGE_COPY,
+  LOVE_LANGUAGE_LIKERT_LABELS,
+  LOVE_LANGUAGE_QUESTIONS,
+  LOVE_LANGUAGE_STORAGE_KEY,
+  LOVE_LANGUAGES,
+} from '../data/loveLanguageQuiz';
+
+const firstQuestion = LOVE_LANGUAGE_QUESTIONS[0];
+const optionalCopy = LOVE_LANGUAGE_COPY.freeVsOptional;
+---
+
+<div id="ll-quiz-root" class="w-full max-w-4xl mx-auto my-8 select-none font-mono">
+  <!-- 1. Start Screen -->
+  <div id="ll-quiz-start" class="pixel-box p-6 sm:p-10 text-center relative overflow-hidden">
+    <div
+      id="ll-quiz-start-heart"
+      class="w-14 h-14 mx-auto mb-5 text-red-500 drop-shadow-[0_0_18px_rgba(255,0,0,0.85)] animate-pulse cursor-pointer touch-manipulation hover:scale-110 active:scale-95 transition-transform"
+      title="Start the Free Love Language Test"
+    >
+      <svg viewBox="0 0 16 16" fill="currentColor" class="w-full h-full" shape-rendering="crispEdges" aria-hidden="true">
+        <path d="M2 0h4v1H2zm8 0h4v1h-4zM1 1h6v1H1zm8 0h6v1H9zM0 2h7v1H0zm9 2h7v1H9zM0 3h7v1H0zm9 3h7v1H9zM0 4h16v6H0zm2 6h12v2H2zm2 2h8v2H4zm2 2h4v2H6z"/>
+      </svg>
+    </div>
+
+    <h2 class="text-xl sm:text-3xl font-extrabold text-white tracking-widest uppercase mb-3">
+      5 Love Languages · 30 Questions
+    </h2>
+    <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto mb-7 leading-relaxed font-sans">
+      Answer 30 everyday situation statements on a 5-point scale. Your progress stays in this browser, and your five independent scores plus PNG result card appear immediately when you finish.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button
+        id="ll-btn-start-fresh"
+        type="button"
+        class="w-full sm:w-auto min-h-12 px-6 sm:px-8 py-3.5 bg-black border-4 border-yellow-400 hover:bg-yellow-400 hover:text-black text-yellow-300 font-bold text-sm sm:text-base uppercase tracking-wider active:scale-95 transition-all cursor-pointer shadow-[4px_4px_0px_rgba(250,204,21,0.4)] flex items-center justify-center gap-2 group"
+      >
+        <span class="text-red-500 inline-block transition-transform group-hover:scale-125" aria-hidden="true">❤</span>
+        <span>{LOVE_LANGUAGE_COPY.entry.ctaLabel}</span>
+      </button>
+
+      <button
+        id="ll-btn-resume-quiz"
+        type="button"
+        class="hidden w-full sm:w-auto min-h-12 px-6 py-3.5 bg-black border-4 border-cyan-400 text-cyan-300 hover:bg-cyan-400 hover:text-black font-bold text-sm uppercase tracking-wider active:scale-95 transition-all cursor-pointer shadow-[4px_4px_0px_rgba(34,211,238,0.35)]"
+      >
+        Resume (<span id="ll-resume-count">0</span>/30)
+      </button>
+    </div>
+
+    <div class="mt-7 pt-5 border-t border-gray-800 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-gray-400 font-sans">
+      <span>30 everyday statements</span>
+      <span>3–5 minutes</span>
+      <span>No account or card</span>
+      <span>Free PNG result card</span>
+    </div>
+  </div>
+
+  <!-- 2. Active Quiz Screen -->
+  <div id="ll-quiz-active" class="hidden">
+    <div id="ll-hud" class="flex items-center gap-3 sm:gap-4 mb-4">
+      <span id="ll-hud-index" class="text-lg sm:text-2xl font-bold tracking-widest text-white whitespace-nowrap">01 / 30</span>
+      <div class="flex-1 h-7 border-4 border-white bg-black p-0.5">
+        <div id="ll-progress-fill" class="h-full bg-red-600 w-0 transition-all duration-150"></div>
+      </div>
+      <button
+        id="ll-btn-quiz-reset"
+        type="button"
+        class="min-h-9 px-2.5 py-1 text-xs text-gray-400 hover:text-white border-2 border-gray-700 hover:border-white bg-black uppercase tracking-wider cursor-pointer"
+        title="Reset all progress"
+      >
+        Reset
+      </button>
+    </div>
+
+    <div id="ll-dialogue-box" class="pixel-box p-5 sm:p-8 mb-5 min-h-[140px] sm:min-h-[160px]">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-[11px] uppercase tracking-wider">
+        <span id="ll-category-badge" class="text-yellow-300 font-bold">
+          {LOVE_LANGUAGES[firstQuestion.language].name}
+        </span>
+        <span
+          id="ll-reverse-badge"
+          class="hidden px-2 py-0.5 border border-amber-500/70 bg-amber-950/30 text-amber-300 text-[10px]"
+        >
+          [R] Reverse-worded (6 − answer)
+        </span>
+      </div>
+      <div class="text-lg sm:text-2xl font-normal leading-relaxed text-white tracking-wide break-words font-sans">
+        <span class="text-white mr-2 font-mono font-bold select-none">*</span>
+        <span id="ll-question-text" class="inline">{firstQuestion.q}</span>
+      </div>
+    </div>
+
+    <div id="ll-answers-box" class="pixel-box p-5 sm:p-8 mb-5">
+      <p id="ll-tap-hint" class="mb-4 text-center text-xs font-bold uppercase tracking-widest text-yellow-400">
+        * Tap a point below, or press 1–5
+      </p>
+
+      <div class="flex justify-between items-baseline gap-2 text-[10px] sm:text-xs text-gray-400 tracking-wider mb-3 sm:mb-5">
+        <button
+          type="button"
+          id="ll-extreme-left"
+          class="uppercase text-left cursor-pointer touch-manipulation hover:text-white hover:underline transition-colors py-1"
+        >
+          {LOVE_LANGUAGE_LIKERT_LABELS[0]}
+        </button>
+        <button
+          type="button"
+          id="ll-extreme-right"
+          class="uppercase text-right cursor-pointer touch-manipulation hover:text-white hover:underline transition-colors py-1"
+        >
+          {LOVE_LANGUAGE_LIKERT_LABELS[4]}
+        </button>
+      </div>
+
+      <div id="ll-scale-row" class="flex items-stretch justify-between gap-1.5 sm:gap-2 relative py-2 sm:py-3">
+        <!-- Generated via JS -->
+      </div>
+
+      <div class="text-center mt-5 min-h-[2em] flex items-center justify-center">
+        <button
+          type="button"
+          id="ll-selected-label-text"
+          class="text-base sm:text-2xl font-bold text-white tracking-wider uppercase cursor-pointer touch-manipulation hover:text-red-400 hover:underline transition-colors py-1 px-3"
+        >
+          {LOVE_LANGUAGE_LIKERT_LABELS[2]}
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-3 w-full sm:w-auto">
+        <button
+          id="ll-btn-prev"
+          type="button"
+          class="flex-1 sm:flex-none min-h-11 px-5 py-2.5 bg-black border-2 border-gray-600 hover:border-white text-gray-300 hover:text-white uppercase tracking-wider disabled:opacity-30 disabled:pointer-events-none cursor-pointer active:scale-95 transition-all"
+        >
+          [X] Back
+        </button>
+        <button
+          id="ll-btn-next"
+          type="button"
+          class="flex-1 sm:flex-none min-h-11 px-6 sm:px-7 py-2.5 bg-black border-2 border-red-500 hover:bg-red-500 hover:text-white text-red-400 font-bold uppercase tracking-wider cursor-pointer active:scale-95 transition-all text-center"
+        >
+          [Z] Confirm
+        </button>
+      </div>
+
+      <div class="hidden sm:block text-[11px] text-gray-400 text-right font-sans">
+        <span>LEFT / RIGHT move &nbsp;·&nbsp; 1–5 jump &nbsp;·&nbsp; Z or ENTER confirm &nbsp;·&nbsp; X back</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Result Screen -->
+  <div id="ll-quiz-result" class="hidden pixel-box p-6 sm:p-10 relative overflow-hidden">
+    <div class="text-center mb-8">
+      <div
+        id="ll-result-heart"
+        class="w-20 h-20 mx-auto mb-4 drop-shadow-[0_0_20px_var(--res-color)]"
+        style="--res-color: #facc15; color: #facc15;"
+      >
+        <svg viewBox="0 0 16 16" fill="currentColor" class="w-full h-full" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M2 0h4v1H2zm8 0h4v1h-4zM1 1h6v1H1zm8 0h6v1H9zM0 2h7v1H0zm9 2h7v1H9zM0 3h7v1H0zm9 3h7v1H9zM0 4h16v6H0zm2 6h12v2H2zm2 2h8v2H4zm2 2h4v2H6z"/>
+        </svg>
+      </div>
+
+      <span
+        id="ll-result-badge"
+        class="inline-block px-3 py-1 text-xs font-mono font-bold tracking-widest uppercase mb-3 border-2"
+        style="color: #facc15; border-color: #facc15;"
+      >
+        TOP LOVE LANGUAGE
+      </span>
+
+      <h3 id="ll-result-title" class="text-2xl sm:text-4xl font-black tracking-wide text-white mb-2 uppercase break-words">
+        WORDS OF AFFIRMATION
+      </h3>
+
+      <p id="ll-result-subscore" class="text-xs sm:text-sm text-gray-300 tracking-widest mb-4">
+        LEADING SCORE · 0.0 / 100
+      </p>
+
+      <blockquote
+        id="ll-result-tagline"
+        class="italic text-sm sm:text-base text-gray-300 max-w-xl mx-auto font-serif border-y border-gray-800 py-3"
+      >
+        "Specific appreciation, sincere thanks, and encouraging words stay with you."
+      </blockquote>
+
+      <p
+        id="ll-result-description"
+        class="text-xs sm:text-sm text-gray-300 max-w-2xl mx-auto mt-6 leading-relaxed font-sans text-left bg-black/60 border-2 border-gray-800 p-5"
+      >
+      </p>
+
+      <!-- Side-by-side cards for tied / close leaders (within 3 points) -->
+      <div id="ll-tie-cards" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mt-6 text-left">
+      </div>
+    </div>
+
+    <!-- Secondary callout (shown when a single dominant language leads and secondary > 50) -->
+    <div id="ll-secondary-callout" class="hidden mb-8 p-5 bg-black border-2 border-gray-700">
+      <div class="text-[11px] text-gray-400 uppercase tracking-widest font-bold mb-1">
+        SECOND HIGHEST LOVE LANGUAGE
+      </div>
+      <div class="text-base sm:text-lg font-bold text-white mb-1">
+        <span id="ll-secondary-name">QUALITY TIME</span> · <span id="ll-secondary-pct" class="text-yellow-400">0.0 / 100</span>
+      </div>
+      <p id="ll-secondary-desc" class="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans"></p>
+    </div>
+
+    <!-- 5 Love Languages Ranked Breakdown -->
+    <div class="mb-8">
+      <h4 class="text-center font-bold text-sm sm:text-base tracking-widest text-white uppercase mb-2 flex items-center justify-center gap-2">
+        <span class="text-red-500">★</span> Five Love Languages Ranking <span class="text-red-500">★</span>
+      </h4>
+      <p class="text-center text-xs text-gray-400 font-sans mb-6">
+        Independent 0–100 scores (50 midpoint; scores within 3 points are treated as tied).
+      </p>
+      <div id="ll-bars" class="space-y-4 max-w-2xl mx-auto">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- Answer Evidence -->
+    <section id="ll-result-evidence" class="hidden mb-8 border-2 border-gray-700 bg-black p-4 sm:p-6 text-xs sm:text-sm leading-relaxed font-sans">
+      <h4 class="font-mono font-bold text-cyan-300 mb-3">Key Answers Behind Your Top Score</h4>
+      <ol id="ll-evidence-list" class="space-y-3"></ol>
+    </section>
+
+    <!-- Share & PNG Result Card Controls -->
+    <div class="max-w-2xl mx-auto pt-6 border-t-2 border-gray-800">
+      <button
+        id="ll-btn-share-card"
+        type="button"
+        class="w-full min-h-16 grid grid-cols-[2.25rem_minmax(0,1fr)_1.5rem] items-center gap-3 px-4 py-3 bg-[#00c91a] border-3 border-green-400 hover:bg-green-400 text-black font-bold text-left active:scale-[0.98] transition-[background-color,transform] cursor-pointer shadow-[5px_5px_0px_#005b0c]"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="w-8 h-8" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path>
+        </svg>
+        <span class="min-w-0">
+          <span class="block text-xs sm:text-sm leading-tight uppercase tracking-wider">Share Your Result Card</span>
+          <span class="block mt-1 text-[10px] leading-tight uppercase tracking-normal">PNG Card + Test Link</span>
+        </span>
+        <span class="text-xl text-right" aria-hidden="true">→</span>
+      </button>
+
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        <button
+          id="ll-btn-download-card"
+          type="button"
+          class="min-h-14 flex items-center justify-center gap-2 px-3 py-3 bg-[#111412] border-2 border-gray-500 hover:border-white text-gray-100 font-bold text-[10px] sm:text-xs uppercase tracking-wider active:scale-[0.98] transition-[border-color,transform] cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5 flex-none" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+            <path d="M5 19h14"></path>
+          </svg>
+          <span>Download PNG</span>
+        </button>
+
+        <button
+          id="ll-btn-copy-link"
+          type="button"
+          class="min-h-14 flex items-center justify-center gap-2 px-3 py-3 bg-[#111412] border-2 border-gray-500 hover:border-white text-gray-100 font-bold text-[10px] sm:text-xs uppercase tracking-wider active:scale-[0.98] transition-[border-color,transform] cursor-pointer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-5 h-5 flex-none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"></path>
+            <path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"></path>
+          </svg>
+          <span id="ll-copy-link-label">Copy Link</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 mt-6">
+        <button
+          id="ll-btn-review-answers"
+          type="button"
+          class="w-full sm:w-auto min-h-11 px-5 py-3 bg-black border-2 border-cyan-400 hover:bg-cyan-400 hover:text-black text-cyan-400 font-bold text-xs uppercase tracking-widest active:scale-95 transition-all cursor-pointer"
+        >
+          Review 30 Answers
+        </button>
+        <button
+          id="ll-btn-retake"
+          type="button"
+          class="w-full sm:w-auto min-h-11 px-5 py-3 bg-black border-2 border-white hover:bg-white hover:text-black text-white font-bold text-xs uppercase tracking-widest active:scale-95 transition-all cursor-pointer"
+        >
+          ↺ Retake Test
+        </button>
+      </div>
+
+      <p class="mt-6 text-xs text-gray-400 font-sans leading-relaxed text-center">
+        {LOVE_LANGUAGE_COPY.whatYouSee.disclaimer}
+      </p>
+
+      <!-- Optional Paid Report Notice (UI / Informational Placeholder — No Paywall, No Hardcoded Price, No Active Checkout) -->
+      <section
+        id="ll-optional-report-card"
+        aria-labelledby="ll-optional-report-title"
+        class="mt-8 p-5 sm:p-7 border-2 border-yellow-700/80 bg-black text-left font-sans"
+      >
+        <p class="text-xs font-mono text-yellow-300 mb-2">{optionalCopy.optionalCardBadge}</p>
+        <h4 id="ll-optional-report-title" class="text-base sm:text-lg font-bold text-white mb-3">
+          {optionalCopy.optionalCardTitle}
+        </h4>
+        <p class="text-sm text-gray-300 leading-relaxed mb-3">{optionalCopy.p3}</p>
+        <p class="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4">{optionalCopy.p4}</p>
+        <div class="border border-yellow-600/60 bg-yellow-950/20 px-4 py-3 text-xs text-yellow-200 leading-relaxed">
+          {optionalCopy.optionalCardStatus}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 3.1 Card Preview Modal for iOS / WebView -->
+  <div
+    id="ll-card-preview-modal"
+    class="hidden fixed inset-0 z-50 bg-black/90 overflow-y-auto overscroll-contain flex flex-col items-center justify-start sm:justify-center p-4"
+    role="dialog"
+    aria-label="Love Language Result Card Preview"
+  >
+    <div class="pixel-box max-w-xl w-full p-4 sm:p-6 bg-black border-4 border-white text-center font-mono my-auto">
+      <div class="flex justify-between items-center mb-3 border-b-2 border-gray-700 pb-2">
+        <span class="text-xs text-green-400 font-bold uppercase tracking-wider">LOVE LANGUAGE RESULT CARD</span>
+        <button
+          id="ll-btn-close-card-modal"
+          type="button"
+          class="min-w-11 min-h-11 inline-flex items-center justify-center text-xs text-gray-400 hover:text-white border border-gray-600 cursor-pointer"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+      </div>
+      <img
+        id="ll-card-preview-img"
+        src=""
+        alt="Love Language Test Result Card"
+        class="max-h-[55vh] w-auto mx-auto object-contain border-2 border-gray-600 mb-3"
+      />
+      <p class="text-xs text-yellow-400 mb-4 leading-relaxed">
+        * Long-press or save the image above to keep your result card.
+      </p>
+      <button
+        id="ll-btn-done-card-modal"
+        type="button"
+        class="px-6 py-2.5 bg-white text-black font-bold text-xs uppercase tracking-wider hover:bg-gray-200 cursor-pointer"
+      >
+        [OK]
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. Review Answers Screen -->
+  <div id="ll-quiz-review" class="hidden pixel-box p-6 sm:p-10 relative">
+    <div class="flex items-center justify-between border-b-2 border-gray-700 pb-4 mb-6">
+      <h3 class="text-lg sm:text-xl font-bold tracking-widest text-cyan-400 uppercase">
+        Your 30 Answers
+      </h3>
+      <button
+        id="ll-btn-review-back"
+        type="button"
+        class="min-h-10 px-4 py-2 bg-black border-2 border-white hover:bg-white hover:text-black text-white text-xs uppercase tracking-wider cursor-pointer"
+      >
+        ← Back to Results
+      </button>
+    </div>
+    <div id="ll-review-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-2 text-xs sm:text-sm font-sans">
+      <!-- Populated via JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    LOVE_LANGUAGE_BANK_VERSION,
+    LOVE_LANGUAGE_LIKERT_LABELS,
+    LOVE_LANGUAGE_QUESTIONS,
+    LOVE_LANGUAGE_STORAGE_KEY,
+    LOVE_LANGUAGES,
+    computeLoveLanguageScores,
+    decodeLoveLanguageAnswers,
+    encodeLoveLanguageAnswers,
+  } from '../data/loveLanguageQuiz';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const root = document.getElementById('ll-quiz-root');
+    if (!root) return;
+
+    const QUESTIONS = LOVE_LANGUAGE_QUESTIONS;
+    const LIKERT = LOVE_LANGUAGE_LIKERT_LABELS;
+
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let currentIndex = 0;
+    let currentSelection = 2;
+    let isAdvancing = false;
+    let advanceTimer = null;
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(LOVE_LANGUAGE_STORAGE_KEY);
+        if (!raw) return;
+        const decoded = decodeLoveLanguageAnswers(raw, QUESTIONS);
+        if (decoded) userAnswers = decoded;
+      } catch (_e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(
+          LOVE_LANGUAGE_STORAGE_KEY,
+          encodeLoveLanguageAnswers(userAnswers, QUESTIONS),
+        );
+      } catch (_e) {}
+    }
+
+    function clearProgress() {
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      try {
+        localStorage.removeItem(LOVE_LANGUAGE_STORAGE_KEY);
+      } catch (_e) {}
+    }
+
+    function showScreen(name, scroll = true) {
+      const screens = ['start', 'active', 'result', 'review'];
+      screens.forEach(s => {
+        const el = document.getElementById(`ll-quiz-${s}`);
+        if (el) el.classList.toggle('hidden', s !== name);
+      });
+      if (scroll) {
+        const anchor = document.getElementById('test') || root;
+        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function buildScalePoints() {
+      const scaleRow = document.getElementById('ll-scale-row');
+      if (!scaleRow) return;
+      scaleRow.innerHTML = '';
+
+      LIKERT.forEach((label, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = currentSelection === optIdx;
+        btn.className = `flex-1 min-w-0 min-h-16 flex flex-col items-center justify-center gap-1 py-2 border-2 cursor-pointer group outline-none transition-all active:scale-95 focus-visible:border-white touch-manipulation ${
+          isSelected
+            ? 'border-red-500 bg-red-950/30 shadow-[0_0_10px_rgba(239,68,68,0.4)]'
+            : 'border-gray-700 bg-black hover:border-white'
+        }`;
+        btn.setAttribute('aria-label', label);
+
+        btn.innerHTML = `
+          <span class="text-[10px] font-bold text-gray-400 pointer-events-none" aria-hidden="true">${optIdx + 1}</span>
+          <div class="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center pointer-events-none">
+            ${
+              isSelected
+                ? '<div class="w-7 h-7 sm:w-8 sm:h-8 text-red-600 drop-shadow-[0_0_10px_rgba(255,0,0,0.85)]"><svg viewBox="0 0 16 16" fill="currentColor" class="w-full h-full" shape-rendering="crispEdges"><path d="M2 0h4v1H2zm8 0h4v1h-4zM1 1h6v1H1zm8 0h6v1H9zM0 2h7v1H0zm9 2h7v1H9zM0 3h7v1H0zm9 3h7v1H9zM0 4h16v6H0zm2 6h12v2H2zm2 2h8v2H4zm2 2h4v2H6z"/></svg></div>'
+                : '<div class="w-5 h-5 sm:w-6 sm:h-6 bg-black border-2 sm:border-3 border-gray-600 group-hover:border-white transition-colors"></div>'
+            }
+          </div>
+          <span class="hidden sm:block text-[10px] text-gray-300 font-sans text-center px-1 leading-tight pointer-events-none">${label}</span>
+        `;
+
+        btn.addEventListener('mouseenter', () => {
+          const labelEl = document.getElementById('ll-selected-label-text');
+          if (labelEl) labelEl.textContent = label;
+        });
+
+        btn.addEventListener('click', () => {
+          selectAndAdvance(optIdx);
+        });
+
+        scaleRow.appendChild(btn);
+      });
+
+      const labelEl = document.getElementById('ll-selected-label-text');
+      if (labelEl) labelEl.textContent = LIKERT[currentSelection];
+    }
+
+    function renderQuestion(index) {
+      if (advanceTimer) {
+        clearTimeout(advanceTimer);
+        advanceTimer = null;
+      }
+      isAdvancing = false;
+      currentIndex = index;
+      const q = QUESTIONS[index];
+      if (!q) return;
+
+      currentSelection = userAnswers[index] !== null ? userAnswers[index] : 2;
+
+      const hudIndex = document.getElementById('ll-hud-index');
+      const progressFill = document.getElementById('ll-progress-fill');
+      if (hudIndex) hudIndex.textContent = `${String(index + 1).padStart(2, '0')} / ${QUESTIONS.length}`;
+      if (progressFill) progressFill.style.width = `${(index / QUESTIONS.length) * 100}%`;
+
+      const prevBtn = document.getElementById('ll-btn-prev');
+      if (prevBtn) prevBtn.disabled = index === 0;
+
+      const catBadge = document.getElementById('ll-category-badge');
+      const meta = LOVE_LANGUAGES[q.language];
+      if (catBadge) {
+        catBadge.textContent = meta.name;
+        catBadge.style.color = meta.hex;
+      }
+
+      const revBadge = document.getElementById('ll-reverse-badge');
+      if (revBadge) revBadge.classList.toggle('hidden', !q.reverse);
+
+      const qText = document.getElementById('ll-question-text');
+      if (qText) qText.textContent = q.q;
+
+      buildScalePoints();
+    }
+
+    function confirmAndAdvance() {
+      userAnswers[currentIndex] = currentSelection;
+      saveProgress();
+      if (currentIndex < QUESTIONS.length - 1) {
+        renderQuestion(currentIndex + 1);
+      } else {
+        showResults(true);
+      }
+    }
+
+    function selectAndAdvance(optIdx) {
+      if (isAdvancing || optIdx < 0 || optIdx > 4) return;
+      isAdvancing = true;
+      currentSelection = optIdx;
+      buildScalePoints();
+      advanceTimer = setTimeout(() => {
+        try {
+          confirmAndAdvance();
+        } finally {
+          isAdvancing = false;
+          advanceTimer = null;
+        }
+      }, 220);
+    }
+
+    function getResultSummary(score) {
+      const { pct, ranked, kind, leaders } = score;
+      if (kind === 'balanced') {
+        return {
+          badge: 'NO STRONG PREFERENCE',
+          title: 'No Strong Preference',
+          subscore: `HIGHEST SCORE · ${pct[ranked[0]].toFixed(1)} / 100`,
+          hex: '#94a3b8',
+          tagline: 'All five love languages scored at or below the 50 midpoint.',
+          description:
+            'Your answers stayed balanced or neutral across all five love languages, so no single style stood out above the midpoint.',
+        };
+      }
+      const leading = LOVE_LANGUAGES[ranked[0]];
+      if (kind === 'tied' || kind === 'close') {
+        const names = leaders.map(code => LOVE_LANGUAGES[code].name).join(' / ');
+        return {
+          badge: kind === 'tied' ? 'TIED TOP LOVE LANGUAGES' : 'CLOSE TIE (WITHIN 3 PTS)',
+          title: names,
+          subscore: leaders.map(c => `${LOVE_LANGUAGES[c].name}: ${pct[c].toFixed(1)}`).join(' · '),
+          hex: leading.hex,
+          tagline: 'Two or more love languages scored within three points of each other.',
+          description:
+            'Your top love languages are closely matched, so they are shown side by side rather than forcing a single winner.',
+        };
+      }
+      return {
+        badge: 'TOP LOVE LANGUAGE',
+        title: leading.name,
+        subscore: `${leading.shortLabel} · ${pct[ranked[0]].toFixed(1)} / 100`,
+        hex: leading.hex,
+        tagline: leading.tagline,
+        description: leading.description,
+      };
+    }
+
+    function showResults(scroll = true) {
+      const score = computeLoveLanguageScores(userAnswers, QUESTIONS);
+      const summary = getResultSummary(score);
+
+      const heartEl = document.getElementById('ll-result-heart');
+      const badgeEl = document.getElementById('ll-result-badge');
+      const titleEl = document.getElementById('ll-result-title');
+      const subEl = document.getElementById('ll-result-subscore');
+      const tagEl = document.getElementById('ll-result-tagline');
+      const descEl = document.getElementById('ll-result-description');
+
+      if (heartEl) {
+        heartEl.style.color = summary.hex;
+        heartEl.style.setProperty('--res-color', summary.hex);
+      }
+      if (badgeEl) {
+        badgeEl.textContent = summary.badge;
+        badgeEl.style.color = summary.hex;
+        badgeEl.style.borderColor = summary.hex;
+      }
+      if (titleEl) titleEl.textContent = summary.title;
+      if (subEl) subEl.textContent = summary.subscore;
+      if (tagEl) tagEl.textContent = `"${summary.tagline}"`;
+      if (descEl) descEl.textContent = summary.description;
+
+      // Side-by-side tie cards
+      const tieCards = document.getElementById('ll-tie-cards');
+      if (tieCards) {
+        tieCards.innerHTML = '';
+        if (score.kind === 'tied' || score.kind === 'close') {
+          tieCards.classList.remove('hidden');
+          score.leaders.forEach(code => {
+            const m = LOVE_LANGUAGES[code];
+            const card = document.createElement('div');
+            card.className = 'p-4 border-2 bg-black';
+            card.style.borderColor = m.hex;
+            card.innerHTML = `
+              <div class="font-mono font-bold text-sm mb-1" style="color: ${m.hex}">${m.name} · ${score.pct[code].toFixed(1)} / 100</div>
+              <p class="text-xs text-gray-300 font-sans leading-relaxed">${m.description}</p>
+            `;
+            tieCards.appendChild(card);
+          });
+        } else {
+          tieCards.classList.add('hidden');
+        }
+      }
+
+      // Secondary callout
+      const secBox = document.getElementById('ll-secondary-callout');
+      if (secBox) {
+        if (score.secondary) {
+          const secMeta = LOVE_LANGUAGES[score.secondary];
+          secBox.classList.remove('hidden');
+          const secName = document.getElementById('ll-secondary-name');
+          const secPct = document.getElementById('ll-secondary-pct');
+          const secDesc = document.getElementById('ll-secondary-desc');
+          if (secName) {
+            secName.textContent = secMeta.name;
+            secName.style.color = secMeta.hex;
+          }
+          if (secPct) secPct.textContent = `${score.pct[score.secondary].toFixed(1)} / 100`;
+          if (secDesc) secDesc.textContent = secMeta.description;
+        } else {
+          secBox.classList.add('hidden');
+        }
+      }
+
+      // 5 Ranked Bars
+      const barsEl = document.getElementById('ll-bars');
+      if (barsEl) {
+        barsEl.innerHTML = '';
+        score.ranked.forEach((code, idx) => {
+          const m = LOVE_LANGUAGES[code];
+          const val = score.pct[code].toFixed(1);
+          const row = document.createElement('div');
+          row.className = 'space-y-1';
+          row.innerHTML = `
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span class="font-bold tracking-wider" style="color: ${m.hex}">#${idx + 1} ${m.name}</span>
+              <span class="text-white font-bold tabular-nums">${val} / 100</span>
+            </div>
+            <div class="h-4 border-2 border-gray-700 bg-black p-0.5 relative">
+              <div class="h-full transition-all duration-500" style="width: ${val}%; background: ${m.hex}"></div>
+            </div>
+          `;
+          barsEl.appendChild(row);
+        });
+      }
+
+      // Evidence
+      const evSection = document.getElementById('ll-result-evidence');
+      const evList = document.getElementById('ll-evidence-list');
+      if (evSection && evList) {
+        evList.innerHTML = '';
+        const topCode = score.ranked[0];
+        const items = score.contributions
+          .filter(c => c.language === topCode)
+          .sort((a, b) => Math.abs(b.points) - Math.abs(a.points))
+          .slice(0, 3);
+        evSection.classList.toggle('hidden', items.length === 0);
+        items.forEach(item => {
+          const q = QUESTIONS[item.questionIndex];
+          const li = document.createElement('li');
+          li.className = 'border border-gray-800 p-3';
+          const revLabel = q.reverse ? ' [R: 6 − answer]' : '';
+          const sign = item.points > 0 ? '+' : '';
+          li.innerHTML = `
+            <p class="text-gray-200">${q.number}. ${q.q}</p>
+            <p class="mt-1 text-gray-400">${LIKERT[item.answerIndex]}${revLabel} → ${LOVE_LANGUAGES[item.language].name}: ${sign}${item.points}</p>
+          `;
+          evList.appendChild(li);
+        });
+      }
+
+      showScreen('result', scroll);
+    }
+
+    function buildResultCard() {
+      const score = computeLoveLanguageScores(userAnswers, QUESTIONS);
+      const summary = getResultSummary(score);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas 2D unavailable');
+
+      ctx.fillStyle = '#080909';
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.strokeStyle = '#f4f4ef';
+      ctx.lineWidth = 12;
+      ctx.strokeRect(18, 18, 1044, 1314);
+
+      ctx.strokeStyle = summary.hex;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(34, 34, 1012, 1282);
+
+      ctx.fillStyle = '#f4f4ef';
+      ctx.font = 'bold 28px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('LOVE LANGUAGE TEST', 70, 82);
+
+      ctx.fillStyle = '#9da19e';
+      ctx.font = '18px monospace';
+      ctx.fillText('soulvirtues.org/love-language-test/', 70, 118);
+
+      ctx.fillStyle = '#c9ccc9';
+      ctx.font = 'bold 17px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('V' + LOVE_LANGUAGE_BANK_VERSION.split('-')[0] + ' · 30 QUESTIONS', 1010, 82, 420);
+
+      ctx.strokeStyle = '#343936';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(70, 165);
+      ctx.lineTo(1010, 165);
+      ctx.stroke();
+
+      // Pixel heart
+      ctx.fillStyle = summary.hex;
+      const heart = new Path2D(
+        'M2 0h4v1H2zm8 0h4v1h-4zM1 1h6v1H1zm8 0h6v1H9zM0 2h7v1H0zm9 2h7v1H9zM0 3h7v1H0zm9 3h7v1H9zM0 4h16v6H0zm2 6h12v2H2zm2 2h8v2H4zm2 2h4v2H6z',
+      );
+      ctx.save();
+      ctx.translate(75, 220);
+      ctx.scale(11, 11);
+      ctx.fill(heart);
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#9da19e';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText(summary.badge, 315, 225, 695);
+
+      ctx.fillStyle = summary.hex;
+      ctx.font = 'bold 46px monospace';
+      ctx.fillText(summary.title.toUpperCase(), 315, 295, 695);
+
+      ctx.fillStyle = '#f4f4ef';
+      ctx.font = 'bold 34px monospace';
+      ctx.fillText(`${score.pct[score.ranked[0]].toFixed(1)} / 100`, 315, 360, 695);
+
+      // Summary tagline box
+      ctx.fillStyle = '#101211';
+      ctx.fillRect(70, 440, 940, 86);
+      ctx.strokeStyle = '#39403b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(70, 440, 940, 86);
+      ctx.fillStyle = '#e3e5e2';
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText(summary.tagline, 94, 492, 892);
+
+      // Five bars
+      ctx.fillStyle = '#f4f4ef';
+      ctx.font = 'bold 21px monospace';
+      ctx.fillText('FIVE LOVE LANGUAGES BREAKDOWN (0–100)', 70, 585, 940);
+
+      const startY = 645;
+      score.ranked.forEach((code, idx) => {
+        const m = LOVE_LANGUAGES[code];
+        const val = score.pct[code];
+        const y = startY + idx * 88;
+
+        ctx.fillStyle = m.hex;
+        ctx.font = 'bold 20px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`#${idx + 1} ${m.name}`, 70, y, 740);
+
+        ctx.fillStyle = '#f4f4ef';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${val.toFixed(1)} / 100`, 1010, y);
+
+        ctx.fillStyle = '#1c1f1d';
+        ctx.fillRect(70, y + 16, 940, 20);
+        ctx.strokeStyle = '#454945';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(70, y + 16, 940, 20);
+
+        ctx.fillStyle = m.hex;
+        ctx.fillRect(72, y + 18, (936 * val) / 100, 16);
+      });
+
+      // Bottom CTA
+      ctx.fillStyle = '#061d09';
+      ctx.fillRect(70, 1135, 940, 135);
+      ctx.strokeStyle = summary.hex;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(70, 1135, 940, 135);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#f4f4ef';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText('WHAT IS YOUR TOP LOVE LANGUAGE?', 95, 1185, 800);
+
+      ctx.fillStyle = summary.hex;
+      ctx.font = 'bold 20px monospace';
+      ctx.fillText('Free 30-question test · soulvirtues.org/love-language-test/', 95, 1228, 800);
+
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 44px monospace';
+      ctx.fillText('→', 970, 1215);
+
+      ctx.fillStyle = '#676b68';
+      ctx.font = '13px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('SELF-REFLECTION QUIZ · NOT A CLINICAL DIAGNOSIS', 70, 1305);
+      ctx.textAlign = 'right';
+      ctx.fillText('FREE · CLIENT-SIDE', 1010, 1305);
+
+      const filename = `love-language-test-${score.kind === 'dominant' ? score.ranked[0].toLowerCase() : score.kind}.png`;
+      return { dataUrl: canvas.toDataURL('image/png'), filename, summary };
+    }
+
+    function showCardModal(dataUrl) {
+      const modal = document.getElementById('ll-card-preview-modal');
+      const img = document.getElementById('ll-card-preview-img');
+      if (modal && img) {
+        img.src = dataUrl;
+        modal.classList.remove('hidden');
+      }
+    }
+
+    function downloadResultCard() {
+      const { dataUrl, filename } = buildResultCard();
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isWebView = /;\s*wv\b|Android.*Version\/|Instagram|FBAN|FBAV|Twitter|Line|MicroMessenger|Weibo|TikTok|BytedanceWebview/i.test(ua);
+      if (isIOS || isWebView) {
+        showCardModal(dataUrl);
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    async function shareResultCard() {
+      const { dataUrl, filename, summary } = buildResultCard();
+      const shareUrl = 'https://soulvirtues.org/love-language-test/';
+      const shareData = {
+        title: 'Love Language Test — Soul Virtues Extractor',
+        text: `${summary.title} · Take the free 30-question love language test: ${shareUrl}`,
+        url: shareUrl,
+      };
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File !== 'undefined') {
+        try {
+          const res = await fetch(dataUrl);
+          const blob = await res.blob();
+          const file = new File([blob], filename, { type: 'image/png' });
+          const fileShareData = { ...shareData, files: [file] };
+          if (navigator.canShare && navigator.canShare(fileShareData)) {
+            await navigator.share(fileShareData);
+          } else {
+            await navigator.share(shareData);
+          }
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      downloadResultCard();
+    }
+
+    function renderReviewList() {
+      const listEl = document.getElementById('ll-review-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const m = LOVE_LANGUAGES[q.language];
+        const div = document.createElement('div');
+        div.className = 'p-3.5 border border-gray-800 bg-black/80';
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono mb-1">
+            <span style="color: ${m.hex}">#${q.number} · ${m.name}${q.reverse ? ' [R]' : ''}</span>
+            <span class="text-yellow-300">${ans !== null ? LIKERT[ans] : 'Unanswered'}</span>
+          </div>
+          <p class="text-gray-200">${q.q}</p>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    window.startLoveLanguageQuiz = function () {
+      const activeScreen = document.getElementById('ll-quiz-active');
+      const resultScreen = document.getElementById('ll-quiz-result');
+      const testSection = document.getElementById('test') || root;
+      testSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (resultScreen && !resultScreen.classList.contains('hidden')) return;
+      if (activeScreen && !activeScreen.classList.contains('hidden')) return;
+      const firstUnanswered = userAnswers.findIndex(a => a === null);
+      showScreen('active');
+      renderQuestion(firstUnanswered !== -1 ? firstUnanswered : 0);
+    };
+
+    // Init
+    loadProgress();
+    const answeredCount = userAnswers.filter(a => a !== null).length;
+    if (answeredCount === QUESTIONS.length) {
+      showResults(false);
+    } else {
+      showScreen('start', false);
+      if (answeredCount > 0) {
+        const resumeBtn = document.getElementById('ll-btn-resume-quiz');
+        const resumeCount = document.getElementById('ll-resume-count');
+        if (resumeBtn && resumeCount) {
+          resumeBtn.classList.remove('hidden');
+          resumeCount.textContent = String(answeredCount);
+        }
+      }
+    }
+
+    // Event bindings
+    document.getElementById('ll-quiz-start-heart')?.addEventListener('click', () => window.startLoveLanguageQuiz());
+    document.getElementById('ll-btn-start-fresh')?.addEventListener('click', () => {
+      if (answeredCount > 0 && answeredCount < QUESTIONS.length) {
+        clearProgress();
+      }
+      showScreen('active');
+      renderQuestion(0);
+    });
+    document.getElementById('ll-btn-resume-quiz')?.addEventListener('click', () => {
+      const firstUnanswered = userAnswers.findIndex(a => a === null);
+      showScreen('active');
+      renderQuestion(firstUnanswered !== -1 ? firstUnanswered : 0);
+    });
+    document.getElementById('ll-btn-quiz-reset')?.addEventListener('click', () => {
+      clearProgress();
+      showScreen('start');
+      document.getElementById('ll-btn-resume-quiz')?.classList.add('hidden');
+    });
+    document.getElementById('ll-btn-prev')?.addEventListener('click', () => {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    });
+    document.getElementById('ll-btn-next')?.addEventListener('click', confirmAndAdvance);
+    document.getElementById('ll-selected-label-text')?.addEventListener('click', confirmAndAdvance);
+    document.getElementById('ll-extreme-left')?.addEventListener('click', () => selectAndAdvance(0));
+    document.getElementById('ll-extreme-right')?.addEventListener('click', () => selectAndAdvance(4));
+
+    document.getElementById('ll-btn-download-card')?.addEventListener('click', downloadResultCard);
+    document.getElementById('ll-btn-share-card')?.addEventListener('click', shareResultCard);
+    document.getElementById('ll-btn-copy-link')?.addEventListener('click', async () => {
+      const label = document.getElementById('ll-copy-link-label');
+      try {
+        await navigator.clipboard.writeText('https://soulvirtues.org/love-language-test/');
+        if (label) {
+          label.textContent = 'Copied!';
+          setTimeout(() => {
+            label.textContent = 'Copy Link';
+          }, 1800);
+        }
+      } catch (_e) {}
+    });
+
+    document.getElementById('ll-btn-review-answers')?.addEventListener('click', () => {
+      renderReviewList();
+      showScreen('review');
+    });
+    document.getElementById('ll-btn-review-back')?.addEventListener('click', () => showScreen('result'));
+    document.getElementById('ll-btn-retake')?.addEventListener('click', () => {
+      clearProgress();
+      showScreen('active');
+      renderQuestion(0);
+    });
+
+    const closeModal = () => document.getElementById('ll-card-preview-modal')?.classList.add('hidden');
+    document.getElementById('ll-btn-close-card-modal')?.addEventListener('click', closeModal);
+    document.getElementById('ll-btn-done-card-modal')?.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', e => {
+      const activeEl = document.getElementById('ll-quiz-active');
+      if (!activeEl || activeEl.classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        currentSelection = Math.max(0, currentSelection - 1);
+        buildScalePoints();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        currentSelection = Math.min(4, currentSelection + 1);
+        buildScalePoints();
+      } else if (['1', '2', '3', '4', '5'].includes(e.key)) {
+        e.preventDefault();
+        selectAndAdvance(Number(e.key) - 1);
+      } else if (e.key === 'z' || e.key === 'Z' || e.key === 'Enter') {
+        e.preventDefault();
+        confirmAndAdvance();
+      } else if (e.key === 'x' || e.key === 'X') {
+        e.preventDefault();
+        if (currentIndex > 0) renderQuestion(currentIndex - 1);
+      }
+    });
+  });
+</script>
