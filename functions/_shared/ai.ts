@@ -1,17 +1,32 @@
 // input: Paid immutable 66-answer snapshots, consent and a durable generation job
-// output: Validated DeepSeek interpretation cached once per order and language
+// output: Validated KIE or DeepSeek interpretation cached once per order and language
 // pos: functions/_shared/ai.ts (更新规则：协议变化同步阅读页、队列、迁移与本目录 README)
 import { readPersonalAIReport, isPersonalAIReport,reportText,reportWordCount, type AIJobState, type PersonalAIReport } from '../../src/data/aiReport';
 import { database, rowById, snapshot, requirePaid, type ReportRow, type PaymentEnv } from './reports';
 import { DeliveryError, record, testPayments } from './waffo';
 import type { GuideLanguage } from '../../src/data/fieldGuide';
 
-const MODEL = 'deepseek-flash';
+const DEEPSEEK_MODEL = 'deepseek-flash';
+const KIE_MODEL = 'gemini-3-6-flash-openai';
+const KIE_CHAT_URL = `https://api.kie.ai/${KIE_MODEL}/v1/chat/completions`;
+const KIE_CREDIT_URL = 'https://api.kie.ai/api/v1/chat/credit';
+const KIE_MIN_CREDITS = 0.5;
 const ATTEMPTS = 6;
 const SERVICE_RETRY_SECONDS = [60,300,900,3600,14400];
 const LEASE_MS = 150000;
 class AIServiceError extends DeliveryError {
   constructor(readonly retryable: boolean, message: string) { super(503,message); }
+}
+type AIProvider = { kind:'kie'; key:string } | { kind:'deepseek'; key:string };
+function provider(env: PaymentEnv): AIProvider {
+  if (env.KIE_API_KEY) return { kind:'kie', key:env.KIE_API_KEY };
+  if (env.DEEPSEEK_API_KEY) return { kind:'deepseek', key:env.DEEPSEEK_API_KEY };
+  throw new AIServiceError(false,'The AI service is not configured.');
+}
+function providerError(status: number, message: string): AIServiceError {
+  const retryable = [408,429].includes(status) || status >= 500;
+  const insufficient = status === 402 || /insufficient|balance|credit/i.test(message);
+  return new AIServiceError(retryable, insufficient ? 'AI balance is insufficient. Please contact support.' : `The AI service could not complete this report (HTTP ${status}).`);
 }
 export const PROCESS_URL = 'https://soulvirtues-dz6.pages.dev/api/process-ai';
 export function cachedAI(row: ReportRow, lang: GuideLanguage) {
@@ -41,18 +56,38 @@ export async function enqueueAI(env: PaymentEnv, row: ReportRow, lang: GuideLang
   await db.prepare('UPDATE report_ai_jobs SET queued_at=?,updated_at=? WHERE report_id=? AND lang=?').bind(now,now,row.id,lang).run();
 }
 async function providerJSON(env: PaymentEnv, path: string, body?: unknown, timeout=8000) {
-  if (!env.DEEPSEEK_API_KEY) throw new AIServiceError(false,'The AI service is not configured.');
+  const chosen=provider(env);
+  const url=chosen.kind==='kie'?KIE_CHAT_URL:'https://api.deepseek.com'+path;
+  const payload=chosen.kind==='kie'?{...record(body),model:KIE_MODEL}:body;
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),timeout);
   try {
-    const response=await fetch('https://api.deepseek.com'+path,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+env.DEEPSEEK_API_KEY,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});
-    if (!response.ok) throw new AIServiceError([408,429].includes(response.status)||response.status>=500,response.status===402?'AI balance is insufficient. Please contact support.':`The AI service could not complete this report (HTTP ${response.status}).`);
-    return record(await response.json());
+    const response=await fetch(url,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+chosen.key,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(payload),signal:controller.signal});
+    if (!response.ok) throw providerError(response.status,'');
+    const value=record(await response.json());
+    if(chosen.kind==='kie'&&Number.isFinite(Number(value.code))&&Number(value.code)!==200) throw providerError(Number(value.code),typeof value.msg==='string'?value.msg:'');
+    return value;
   } catch(error) {
     if(error instanceof DeliveryError) throw error;
     throw new AIServiceError(true,controller.signal.aborted?'The AI request timed out.':'The AI service response was interrupted.');
   } finally {clearTimeout(timer);}
 }
 export async function checkBalance(env: PaymentEnv) {
+  const chosen=provider(env);
+  if(chosen.kind==='kie') {
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),8000);
+    try {
+      const response=await fetch(KIE_CREDIT_URL,{headers:{Authorization:'Bearer '+chosen.key},signal:controller.signal});
+      const value=record(await response.json());
+      if(!response.ok) throw providerError(response.status,'');
+      if(Number.isFinite(Number(value.code))&&Number(value.code)!==200) throw providerError(Number(value.code),typeof value.msg==='string'?value.msg:'');
+      const credits=Number(value.data);
+      if(!Number.isFinite(credits)||credits<KIE_MIN_CREDITS) throw new DeliveryError(503,'AI report generation is temporarily unavailable. Please try later; no payment has been started.');
+      return;
+    } catch(error) {
+      if(error instanceof DeliveryError) throw error;
+      throw new AIServiceError(true,controller.signal.aborted?'The AI request timed out.':'The AI service response was interrupted.');
+    } finally {clearTimeout(timer);}
+  }
   const value=await providerJSON(env,'/user/balance');
   const enough=Array.isArray(value.balance_infos) && value.balance_infos.some(item=>{const b=record(item);return Number(b.total_balance)>=(b.currency==='CNY'?0.3:b.currency==='USD'?0.04:Infinity);});
   if (value.is_available!==true || !enough) throw new DeliveryError(503,'AI report generation is temporarily unavailable. Please try later; no payment has been started.');
@@ -66,21 +101,23 @@ export async function aiReady(env: PaymentEnv, id: string) {
     if(!response.ok) throw new DeliveryError(503,'AI report generation is unavailable. Please try later; no payment has been started.');
   } else await checkBalance(env);
 }
-export function modelRequest(guide: ReturnType<typeof snapshot>, lang: GuideLanguage) {
+export function modelRequest(guide: ReturnType<typeof snapshot>, lang: GuideLanguage, model = DEEPSEEK_MODEL) {
   const example={summary:{title:'A practical title',interpretation:'Personal overview',tension:'Answer-supported tension to explore',nextStep:'A specific next step'},traits:guide.traits.map(t=>({code:t.code,evidenceIds:t.evidence.map(i=>i.id),interpretation:'A detailed interpretation with evidence, limits and an alternative explanation',reflection:'A concrete question',experiment:'An action and how to evaluate it'})),scenarios:Array.from({length:3},()=>({title:'Scenario',context:'A possible everyday situation, not a known fact',action:'A small action',observe:'Observable outcome'})),plan:Array.from({length:7},()=>({title:'Practice day',task:'A specific 5–10 minute task',observe:'A concrete output'}))};
-  return {model:MODEL,thinking:{type:'disabled'},response_format:{type:'json_object'},max_tokens:7600,messages:[
+  return {model,thinking:{type:'disabled'},response_format:{type:'json_object'},max_tokens:7600,messages:[
     {role:'system',content:`Write a useful paid self-reflection guide in ${lang==='es'?'Spanish':'English'}. Return ONLY JSON matching the example. Write 2300–2700 words in total. Each of the seven trait interpretations needs 200–240 words; add substantial reflection and experiment text, a 200-word overview, three grounded rehearsal scenarios, and seven distinct practical days. Use all 66 supplied statements and actual responses. There are exactly66 answers, including all10 Determination statements. Do not state or estimate counts of answers or groups of traits in prose: the page supplies those facts. Name the relevant traits without a numerical group size. Never self-correct or use rhetorical questions in the interpretation; use questions only in reflection fields. Keep quoted response labels faithful to the actual statement rather than attaching them to an opposite paraphrase. Each answer includes evidenceDirection, already calculated by the scoring code. Trust it: neutral means no directional evidence, not proof of a balanced or average personality. Do not describe scoring mechanics or label any item reverse-keyed, reverse-scored, forward-keyed or direct-scored; the fixed page supplies the correct mechanics. For each trait cite both provided evidenceIds in your interpretation (the original strongest/least supporting receipts), using their actual responses and supplied evidenceDirection. Refer to other answered items where they clarify a tension. Do not recalculate or invent scores, diagnosis, hidden trauma, personality certainty, population comparisons or rarity, moral superiority, certified results or RPG combat abilities. Never compare this person with an average person, other people, the general population or a norm: no population data exists. Do not call any profile rare or unusual. Describe hypotheses with specific evidence and alternative explanations; low scores are not bad character. Scenarios are possibilities, never claimed facts about the user. Tasks must be realistic, low-risk and observable. Plan titles must name an action without a Day/Day number or Día prefix; the page numbers the days. Avoid generic praise, repeated advice and padding. No identifying or payment data is supplied. JSON structure example: ${JSON.stringify(example)}`},
     {role:'user',content:JSON.stringify({language:lang,answeredItemCount:66,scale:'0–100 quiz answer scale, 50 neutral; not a percentile',traits:guide.traits.map(t=>({code:t.code,name:t.name,definition:t.focus,score:t.score,evidenceIds:t.evidence.map(i=>i.id),answers:t.items.map(({id,number,question,answer,keyed})=>({id,number,question,answer,evidenceDirection:keyed===3?'neutral: no directional evidence':keyed>3?'supports this trait':'does not support this trait'}))}))})}
   ]};
 }
 export async function generateAI(env: PaymentEnv, row: ReportRow, lang: GuideLanguage): Promise<PersonalAIReport> {
   const guide=snapshot(row,lang);
-  const value=await providerJSON(env,'/chat/completions',modelRequest(guide,lang),110000);
+  const chosen=provider(env);
+  const model=chosen.kind==='kie'?KIE_MODEL:DEEPSEEK_MODEL;
+  const value=await providerJSON(env,'/chat/completions',modelRequest(guide,lang,model),110000);
   const choice=record(Array.isArray(value.choices)?value.choices[0]:null);
   if(choice.finish_reason!=='stop') throw new DeliveryError(502,`The AI response was incomplete (${String(choice.finish_reason)}, ${Number(record(value.usage).completion_tokens)||0} output tokens) and will be retried.`);
   const message=record(choice.message);
   let content;try{content=JSON.parse(typeof message.content==='string'?message.content:'');}catch{throw new DeliveryError(502,'The AI report could not be read and will be retried.');}
-  const report={...record(content),schemaVersion:1,source:'ai',language:lang,model:typeof value.model==='string'?value.model:MODEL,generatedAt:new Date().toISOString()};
+  const report={...record(content),schemaVersion:1,source:'ai',language:lang,model:typeof value.model==='string'?value.model:model,generatedAt:new Date().toISOString()};
   if(!isPersonalAIReport(report,guide)) throw new DeliveryError(502,'The AI report did not match your saved answers and will be retried.');
   // 仅约束新生成正文，不能让新规则撤销已交付订单的缓存访问。
   const prose=reportText(report);

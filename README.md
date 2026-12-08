@@ -48,7 +48,7 @@
 - 构建命令 (Build Command)：`npm run build`
 - 构建输出目录 (Build output directory)：`dist`
 - 生产域名：`https://soulvirtues.org`
-- 报告交付页 `/success/` 使用编译后的浏览器脚本；`WAFFO_PRIVATE_KEY` 与 `DEEPSEEK_API_KEY` 保留在 Cloudflare Secrets。正式密钥决定付款环境；`wrangler.jsonc` 声明专用 `REPORTS_DB` 和验签公钥，Pages 配置不能包含 `account_id`。
+- 报告交付页 `/success/` 使用编译后的浏览器脚本；`WAFFO_PRIVATE_KEY` 与 AI 密钥保留在 Cloudflare Secrets。生产优先使用 `KIE_API_KEY`（KIE 的 OpenAI 兼容接口），未配置时回退 `DEEPSEEK_API_KEY`。正式密钥决定付款环境；`wrangler.jsonc` 声明专用 `REPORTS_DB` 和验签公钥，Pages 配置不能包含 `account_id`。
 - 数据表上线前执行 `wrangler d1 migrations apply soulvirtues-reports --remote`。Waffo 生产回调为 `https://soulvirtues.org/api/waffo-webhook`，事件 `order.completed`、`refund.succeeded`。回调配置与真实扣款验收需分别确认。
 - 付款相关回归：`node scripts/check_paid_delivery.cjs`；仅使用临时 SQLite 和签名夹具，不发起真实付款或 AI 请求。
 
@@ -60,11 +60,11 @@
 
 ## 后台 AI 任务
 - workers/report-jobs/ 消费 Cloudflare 原生队列；内部令牌 AI_JOB_TOKEN 分别保存在 Pages 与 Worker Secrets。
-- process-ai 复用正式 Pages 的 DEEPSEEK_API_KEY；测试数据仅允许指定演示订单，不读取或复制正式密钥。
+- process-ai 复用正式 Pages 的 KIE_API_KEY（回退 DEEPSEEK_API_KEY）；测试数据仅允许指定演示订单，不读取或复制正式密钥。
 - HTTP408/429/5xx或网络超时最多6次，重试间隔1/5/15/60/240分钟，由队列按服务器时间恢复；正文不完整最多3次。余额不足、密钥或请求被拒绝时立即停止并提示联系支持。
 - 使用0002迁移保存同意与任务状态；旧订单不自动处理原始答案。
 
-新购买在启动付款前检查后台配置和 DeepSeek 余额，缺配置或余额不足时不创建新付款。模型任务有限重试，明确显示失败，不使用模板冒充 AI。确认付款后自动生成；网页和 PDF 复用同一份正文。
+新购买在启动付款前检查后台配置和 AI 额度（KIE 调用 `/api/v1/chat/credit`，DeepSeek 调用 `/user/balance`），缺配置或余额不足时不创建新付款。模型任务有限重试，明确显示失败，不使用模板冒充 AI。确认付款后自动生成；网页和 PDF 复用同一份正文。
 
 
 ## 自动对账与报告就绪邮件

@@ -20,7 +20,7 @@ export interface ReportDatabase { prepare(sql: string): ReportStatement; }
 export interface ReportQueue { send(body: { reportId: string; lang: GuideLanguage; mode: 'test' | 'prod' }): Promise<void>; }
 export interface PaymentEnv extends WaffoEnv {
   REPORTS_DB?: ReportDatabase; TEST_REPORTS_DB?: ReportDatabase;
-  DEEPSEEK_API_KEY?: string; OPENAI_API_KEY?: string;
+  KIE_API_KEY?: string; DEEPSEEK_API_KEY?: string; OPENAI_API_KEY?: string;
   REPORT_QUEUE?: ReportQueue; AI_JOB_TOKEN?: string; AI_PROCESS_URL?: string; AI_TEST_REPORT_ID?: string;
 }
 export interface ReportRow {
