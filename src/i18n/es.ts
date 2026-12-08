@@ -286,7 +286,7 @@ export const esTranslations: Translations = {
     soulsBackBtn: "VOLVER A RESULTADOS",
     checkout: {
       "optional": "Cuaderno de pago opcional",
-      "consent": "Tengo 18 años o permiso de mi tutor. Antes de ir al pago, acepto guardar mis 66 respuestas y mi guía privada en el servidor. El acceso en línea dura 30 días después del pago. Cuando se verifica el pago, se envían a DeepSeek las afirmaciones, respuestas, direcciones de puntuación, siete puntuaciones e idioma para generar la interpretación. No se envían a AI mi nombre, correo, datos de pago, credencial privada ni notas. Los informes solo están disponibles en inglés o español.",
+      "consent": "Tengo 18 años o permiso de mi tutor. Antes de ir al pago, acepto guardar mis 66 respuestas y mi guía privada en el servidor. El acceso en línea dura 30 días después del pago. Cuando se verifica el pago, se envían a KIE (un servicio de IA de terceros que utiliza modelos de Google Gemini) las afirmaciones, respuestas, direcciones de puntuación, siete puntuaciones e idioma para generar la interpretación. No se envían a AI mi nombre, correo, datos de pago, credencial privada ni notas. Los informes solo están disponibles en inglés o español.",
       "submit": "Comprar el cuaderno opcional · US$4.93",
       "processing": "Preparando el pago…",
       "consentRequired": "Lee y confirma el aviso de compra, almacenamiento y AI antes de continuar.",

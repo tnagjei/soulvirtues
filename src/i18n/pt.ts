@@ -286,7 +286,7 @@ export const ptTranslations: Translations = {
     soulsBackBtn: "VOLVER AOS RESULTADOS",
     checkout: {
       "optional": "Caderno pago opcional",
-      "consent": "Tenho 18 anos ou permissão do meu responsável. Antes do pagamento, concordo em salvar minhas 66 respostas e meu guia privado no servidor. O acesso on-line dura 30 dias após o pagamento. Após a confirmação, as afirmações, respostas, direções de pontuação, sete notas e idioma são enviados à DeepSeek para gerar a interpretação. Meu nome, e-mail, dados de pagamento, credencial privada e anotações não são enviados à AI. Os relatórios estão disponíveis apenas em inglês ou espanhol.",
+      "consent": "Tenho 18 anos ou permissão do meu responsável. Antes do pagamento, concordo em salvar minhas 66 respostas e meu guia privado no servidor. O acesso on-line dura 30 dias após o pagamento. Após a confirmação, as afirmações, respostas, direções de pontuação, sete notas e idioma são enviados à KIE (um serviço de IA de terceiros que utiliza modelos do Google Gemini) para gerar a interpretação. Meu nome, e-mail, dados de pagamento, credencial privada e anotações não são enviados à AI. Os relatórios estão disponíveis apenas em inglês ou espanhol.",
       "submit": "Comprar o caderno opcional · US$4.93",
       "processing": "Preparando o pagamento…",
       "consentRequired": "Leia e confirme o aviso de compra, armazenamento e AI antes de continuar.",

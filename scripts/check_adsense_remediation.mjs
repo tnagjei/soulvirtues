@@ -41,7 +41,8 @@ for (const lang of data.locales) {
   assert.ok(Object.values(checkout).every(value => typeof value === 'string' && value.length > 0));
   assert.match(checkout.consent, /66/);
   assert.match(checkout.consent, /30/);
-  assert.match(checkout.consent, /DeepSeek/);
+  assert.match(checkout.consent, /KIE/);
+  assert.match(checkout.consent, /Google Gemini/);
   assert.match(checkout.submit, /4\.93/);
   const questions = data.getTranslations(lang).questions;
   for (const item of example.changed) assert.ok(method.includes(questions[item.index].id));

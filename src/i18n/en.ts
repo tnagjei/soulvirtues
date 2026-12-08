@@ -218,7 +218,7 @@ export const enTranslations: Translations = {
     soulsBackBtn: "BACK TO RESULTS",
     checkout: {
       "optional": "Optional paid workbook",
-      "consent": "I am 18+ or have guardian permission. Before checkout, I agree to store my 66 answers and private guide on the server. Online access lasts 30 days after payment. After payment is verified, the quiz statements, answers, scoring directions, seven scores and report language are sent to DeepSeek for interpretation. My name, email, payment details, private access token and notes are not sent to AI. Reports are available only in English or Spanish.",
+      "consent": "I am 18+ or have guardian permission. Before checkout, I agree to store my 66 answers and private guide on the server. Online access lasts 30 days after payment. After payment is verified, the quiz statements, answers, scoring directions, seven scores and report language are sent to KIE, a third-party AI service using Google Gemini models, for interpretation. My name, email, payment details, private access token and notes are not sent to AI. Reports are available only in English or Spanish.",
       "submit": "Buy the optional workbook · US$4.93",
       "processing": "Preparing your checkout…",
       "consentRequired": "Read and confirm the purchase, storage and AI notice before continuing.",
