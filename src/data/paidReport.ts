@@ -74,7 +74,7 @@ export function validGuide(value: unknown): value is FieldGuide {
     guide.traits.every(t => typeof t.score === 'number' && t.score >= 0 && t.score <= 100 && Array.isArray(t.evidence)) &&
     Array.isArray(guide.answers) && guide.answers.length === 66 && !!guide.copy && Array.isArray(guide.copy.tasks) && guide.copy.tasks.length === 7;
 }
-export interface PaidReport { guide: FieldGuide; testMode: boolean; order: { number: string | null; paidAt: string | null }; expiresAt: string | null; ai: PersonalAIReport | null; aiState:AIJobState; }
+export interface PaidReport { guide: FieldGuide; testMode: boolean; analyticsServer: boolean; amount: { value: number; currency: string } | null; order: { number: string | null; paidAt: string | null }; expiresAt: string | null; ai: PersonalAIReport | null; aiState:AIJobState; }
 export async function paidReport(access: ReportAccess, lang: GuideLanguage, timeout = 16000): Promise<PaidReport | null> {
   const result = await reportApi(`/api/report?report=${encodeURIComponent(access.id)}&lang=${lang}`, access, undefined, timeout);
   if (result.status === 202) return null;
@@ -82,11 +82,17 @@ export async function paidReport(access: ReportAccess, lang: GuideLanguage, time
   const rawOrder = result.data.order;
   if (!rawOrder || typeof rawOrder !== 'object' || Array.isArray(rawOrder)) throw new Error('The order response is incomplete.');
   const order = rawOrder as Record<string, unknown>;
+  const rawAmount = result.data.amount;
+  const amountRecord = rawAmount && typeof rawAmount === 'object' && !Array.isArray(rawAmount) ? rawAmount as Record<string, unknown> : null;
   const state=result.data.aiState as AIJobState;
   if(!state || !['awaiting-consent','queued','generating','retrying','ready','failed'].includes(state.status)) throw new Error('The AI delivery status is incomplete.');
   return {
     guide: result.data.guide,
     testMode: result.data.testMode === true,
+    analyticsServer: result.data.analyticsServer === true,
+    amount: amountRecord && typeof amountRecord.value === 'number' && Number.isFinite(amountRecord.value) && typeof amountRecord.currency === 'string'
+      ? { value: amountRecord.value, currency: amountRecord.currency }
+      : null,
     order: { number: typeof order.number === 'string' ? order.number : null, paidAt: typeof order.paidAt === 'string' ? order.paidAt : null },
     expiresAt: typeof result.data.expiresAt === 'string' ? result.data.expiresAt : null,
     ai: isPersonalAIReport(result.data.ai,result.data.guide) ? result.data.ai : null,

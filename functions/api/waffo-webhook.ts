@@ -3,8 +3,9 @@
 // pos: functions/api/waffo-webhook.ts (更新规则：事件变化同步付款回归、Cloudflare 配置与本目录 README)
 
 import { database, moneyMinor, refreshPayment, REPORT_ID, rowById, type PaymentEnv } from '../_shared/reports';
-import { errorResponse, json, record, STORE_ID, testPayments, verifiedWebhook } from '../_shared/waffo';
+import { errorResponse, json, PRICE_MINOR, record, STORE_ID, testPayments, verifiedWebhook } from '../_shared/waffo';
 import { enqueueAI } from '../_shared/ai';
+import { sendGa4Event } from '../_shared/analytics';
 
 export async function onRequest(context: { request: Request; env: PaymentEnv }): Promise<Response> {
   if (context.request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
@@ -30,6 +31,16 @@ export async function onRequest(context: { request: Request; env: PaymentEnv }):
     }
     const updated=await rowById(context.env,id);
     if(updated?.status==='paid') await enqueueAI(context.env,updated,updated.purchase_lang);
+    if(updated?.status==='paid' && updated.order_id) {
+      // One row per order id: a duplicated or replayed webhook can never double count the purchase.
+      await sendGa4Event(context.env, {
+        name: 'purchase_paid',
+        clientId: updated.id,
+        params: { language: updated.purchase_lang, value: PRICE_MINOR / 100, currency: 'USD', order_id: updated.order_id, report_id: updated.id, test_mode: testPayments(context.env) ? 1 : 0 },
+        dedupeKey: `purchase_paid:${updated.order_id}`,
+        reportId: updated.id,
+      });
+    }
     // Mark only after processing succeeded, so Waffo can retry failed delivery safely.
     await db.prepare('INSERT OR IGNORE INTO payment_events(event_key,report_id,received_at) VALUES(?,?,?)').bind(eventKey, id, new Date().toISOString()).run();
     return json({ received: true });

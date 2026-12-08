@@ -8,7 +8,7 @@
 曾因此把目录说明发布成 https://soulvirtues.org/README/。
 
 ## Files
-- success.astro：付款状态、报告目录、英文/西语、PDF 与私有链接工具；仅本地开发启用样例。
+- success.astro：付款状态、报告目录、英文/西语、PDF 与私有链接工具；仅本地开发启用样例。页面本身不加载广告或 GTM，只有在无服务端 GA4 密钥且确认非测试付款时，脚本才动态加载 GA4 并补发一次 purchase_paid。
 - terms.astro：免费测验与收费手册的交付、30 天访问、人工恢复、条件报告就绪邮件、退款和已同意 AI。
 - privacy.astro：免费本地处理、购买前报告快照、Waffo 订单信息、D1 保存与完整题答/分数/语言的已同意 AI 数据范围。
 - method.astro：英文V2题库来源、公开合成计分示例与方法页

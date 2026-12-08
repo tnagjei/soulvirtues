@@ -21,6 +21,7 @@ export interface ReportQueue { send(body: { reportId: string; lang: GuideLanguag
 export interface PaymentEnv extends WaffoEnv {
   REPORTS_DB?: ReportDatabase; TEST_REPORTS_DB?: ReportDatabase;
   KIE_API_KEY?: string; DEEPSEEK_API_KEY?: string; OPENAI_API_KEY?: string;
+  GA4_API_SECRET?: string;
   REPORT_QUEUE?: ReportQueue; AI_JOB_TOKEN?: string; AI_PROCESS_URL?: string; AI_TEST_REPORT_ID?: string;
 }
 export interface ReportRow {

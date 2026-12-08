@@ -8,7 +8,7 @@ function load(file){const m={exports:{}};new Function('require','module','export
 const {reconcileReports}=load('functions/_shared/reconcile.ts'),{sendReadyEmails,emailToken}=load('workers/report-jobs/email.ts'),{ownedReport,requirePaid}=load('functions/_shared/reports.ts'),api=load('functions/api/reconcile-reports.ts');
 const {digest}=load('functions/_shared/waffo.ts');
 const {buildFieldGuide,sampleGuideInput}=load('src/data/fieldGuide.ts'),{normalizeReportInput}=load('src/data/reportDelivery.ts'),{computeScores}=load('src/data/scoring.ts'),{QUESTIONS}=load('src/data/questions.ts');
-const sql=new DatabaseSync(':memory:');for(const f of ['0001_paid_reports.sql','0002_ai_delivery.sql','0003_delivery_maintenance.sql'])sql.exec(fs.readFileSync('migrations/'+f,'utf8'));
+const sql=new DatabaseSync(':memory:');for(const f of ['0001_paid_reports.sql','0002_ai_delivery.sql','0003_delivery_maintenance.sql','0004_analytics_events.sql'])sql.exec(fs.readFileSync('migrations/'+f,'utf8'));
 const db={prepare(q){let v=[];const s=sql.prepare(q);return {bind(...a){v=a;return this;},async first(){return s.get(...v)||null;},async all(){return {results:s.all(...v)};},async run(){return {meta:{changes:Number(s.run(...v).changes)}};}};}};
 const now=new Date(),old=new Date(+now-86400000).toISOString(),later=new Date(+now+20*86400000).toISOString(),token='a'.repeat(64);
 const answers=sampleGuideInput(),guide=buildFieldGuide(normalizeReportInput({pct:computeScores(answers,QUESTIONS).pct}),answers,'en');

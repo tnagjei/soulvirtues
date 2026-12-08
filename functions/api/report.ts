@@ -3,8 +3,9 @@
 // pos: functions/api/report.ts (更新规则：协议变化同步 field-guide 脚本、付款回归与本目录 README)
 
 import { guideLanguage, ownedReport, refreshPayment, requirePaid, snapshot, type PaymentEnv } from '../_shared/reports';
-import { errorResponse, json, testPayments } from '../_shared/waffo';
+import { errorResponse, json, PRICE_MINOR, testPayments } from '../_shared/waffo';
 import { aiState,cachedAI,enqueueAI } from '../_shared/ai';
+import { ga4Configured } from '../_shared/analytics';
 
 export async function onRequest(context: { request: Request; env: PaymentEnv }): Promise<Response> {
   if (context.request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405);
@@ -23,6 +24,6 @@ export async function onRequest(context: { request: Request; env: PaymentEnv }):
     let dispatchError: string|null=null;
     try{await enqueueAI(context.env,row,lang);}catch{dispatchError='AI generation could not start. Please check again; do not pay again.';}
     const state=await aiState(context.env,row,lang);
-    return json({ status: 'paid', testMode: testPayments(context.env), guide: snapshot(row, lang), order, expiresAt: row.expires_at, ai: cachedAI(row,lang), aiState:dispatchError?{...state,error:dispatchError}:state });
+    return json({ status: 'paid', testMode: testPayments(context.env), analyticsServer: ga4Configured(context.env), amount: { value: PRICE_MINOR / 100, currency: 'USD' }, guide: snapshot(row, lang), order, expiresAt: row.expires_at, ai: cachedAI(row,lang), aiState:dispatchError?{...state,error:dispatchError}:state });
   } catch (error) { return errorResponse(error); }
 }

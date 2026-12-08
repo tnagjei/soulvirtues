@@ -9,6 +9,10 @@ import { computeScores } from '../data/scoring';
 import { SOUL_CODES, type SoulCode } from '../data/souls';
 import { aiRefreshDelay } from '../data/aiReport';
 
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[]; }
+}
+
 const el = (id: string) => document.getElementById(id)!;
 const escape = (s: unknown) => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
 const format = (n: number) => n.toFixed(1).replace(/\.0$/, '');
@@ -42,6 +46,51 @@ function emptyState(title: string, body: string, action = '', footer = '') {
     <g fill="#d9e99d"><path d="M196 91h5v15h-5zM191 96h15v5h-15zM202 76h4v10h-4zM199 79h10v4h-10z"/></g>
   </svg></div><div class="empty-card"><h1>${escape(title)}</h1><p>${escape(body)}</p>${action}${footer}</div></section>`;
 }
+
+// Loaded only for an eligible fallback purchase; success.html itself stays free of ad and tag scripts.
+async function loadGtag(): Promise<void> {
+  if (typeof window.gtag === 'function') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer!.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-8FYG42X74J', { send_page_view: false, page_location: location.origin + '/success/' });
+  await new Promise<void>((resolve, reject) => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-8FYG42X74J';
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('GA4 could not load'));
+    document.head.appendChild(script);
+  });
+}
+
+// Only when the server has no GA4 Measurement Protocol secret. Test orders never count as revenue.
+async function trackPurchaseFallback(report: PaidReport, reportId: string | null) {
+  if (!reportId || report.testMode || report.analyticsServer) return;
+  const orderKey = report.order.number || reportId;
+  const key = 'soulvirtues_ga_purchase_v1:' + orderKey;
+  try {
+    if (localStorage.getItem(key)) return;
+  } catch {
+    return;
+  }
+  try {
+    await loadGtag();
+    localStorage.setItem(key, '1');
+  } catch {
+    return;
+  }
+  let device = 'desktop';
+  try {
+    if (window.matchMedia('(max-width: 640px)').matches) device = 'mobile';
+    else if (window.matchMedia('(max-width: 1024px)').matches) device = 'tablet';
+  } catch {}
+  const params: Record<string, string | number> = { language: lang, currency: report.amount?.currency || 'USD', device, source: 'checkout_success', page: '/success/' };
+  if (report.amount) params.value = report.amount.value;
+  const gtag = window.gtag;
+  if (gtag) gtag('event', 'purchase_paid', params);
+}
+
 function applyInterpretation() {
   if(!paid)return;
   guide=structuredClone(paid.guide);
@@ -221,6 +270,7 @@ async function init() {
       if (version !== loadVersion) return;
       if (!paid) throw new ReportApiError(202, 'Payment confirmation is still pending. Do not pay again; check your Waffo receipt and retry.');
       applyInterpretation();
+      void trackPurchaseFallback(paid, access?.id || null);
     }
     if (version !== loadVersion) return;
     storageKey = 'soul_field_notes_' + GUIDE_VERSION + '_' + guide.id;

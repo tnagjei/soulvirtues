@@ -4,8 +4,9 @@
 
 import { BANK_VERSION } from '../../src/data/quizSession';
 import { checkoutDraft, database, refreshPayment, rowById, type PaymentEnv } from '../_shared/reports';
-import { CHECKOUT_SECONDS, DeliveryError, digest, errorResponse, json, paymentOrigin, PRODUCT_ID, requestJson, sameOrigin, testPayments, waffo } from '../_shared/waffo';
+import { CHECKOUT_SECONDS, DeliveryError, digest, errorResponse, json, paymentOrigin, PRICE_MINOR, PRODUCT_ID, requestJson, sameOrigin, testPayments, waffo } from '../_shared/waffo';
 import { aiReady,enqueueAI } from '../_shared/ai';
+import { ga4Configured, sendGa4Event } from '../_shared/analytics';
 
 export async function onRequest(context: { request: Request; env: PaymentEnv }): Promise<Response> {
   if (context.request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
@@ -76,7 +77,17 @@ export async function onRequest(context: { request: Request; env: PaymentEnv }):
         checkout_url=?,session_id=?,checkout_expires_at=?,checkout_lease_at=NULL,updated_at=?
         WHERE id=? AND status NOT IN ('refunded','cancelled')`)
         .bind(url.href, session.sessionId, session.expiresAt, new Date().toISOString(), draft.id).run();
-      return json({ reportId: draft.id, checkoutUrl: url.href });
+      // Server-side event when GA4 Measurement Protocol is configured; otherwise the browser sends one fallback event.
+      if (ga4Configured(context.env)) {
+        await sendGa4Event(context.env, {
+          name: 'checkout_created',
+          clientId: draft.id,
+          params: { language: draft.lang, value: PRICE_MINOR / 100, currency: 'USD', report_id: draft.id, test_mode: test ? 1 : 0 },
+          dedupeKey: `checkout_created:${draft.id}`,
+          reportId: draft.id,
+        });
+      }
+      return json({ reportId: draft.id, checkoutUrl: url.href, analytics: ga4Configured(context.env) ? 'server' : 'client' });
     } catch (error) {
       await db.prepare("UPDATE paid_reports SET status='pending',checkout_lease_at=NULL WHERE id=? AND status='creating'").bind(draft.id).run();
       throw error;

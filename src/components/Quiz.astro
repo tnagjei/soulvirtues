@@ -1047,6 +1047,7 @@ const comparisonPairsJson = JSON.stringify(Object.fromEntries(
           testSection.scrollIntoView({ behavior: "smooth" });
         }
       }
+      if (screen === "active") trackEsEventOnce("quiz_start", { language: LANG }, "quiz_start:" + LANG);
     }
 
     window.startSoulQuiz = function() {
@@ -1243,6 +1244,7 @@ const comparisonPairsJson = JSON.stringify(Object.fromEntries(
         renderQuestion(currentIndex + 1);
       } else {
         trackEvent("quiz_complete", { language: LANG });
+        trackEsEventOnce("result_view", { language: LANG }, "result_view:" + LANG);
         showResults();
       }
     }
@@ -1448,11 +1450,52 @@ const comparisonPairsJson = JSON.stringify(Object.fromEntries(
 
     function trackEvent(eventName, params = {}) {
       if (typeof window.gtag === "function") {
-        // 只允许固定统计维度，避免结果、题目或自由输入进入 Analytics。
-        const allowed = ["language", "method", "content_type", "choice"];
-        const safeParams = Object.fromEntries(Object.entries(params).filter(([key]) => allowed.includes(key)));
+        // 只允许固定统计维度，避免结果、题目、自由输入、邮箱或订单号进入 Analytics。
+        const allowed = ["language", "method", "content_type", "choice", "device", "source", "page"];
+        const safeParams: Record<string, string> = {};
+        for (const key of allowed) {
+          const value = params[key];
+          if (typeof value === "string" && value.length > 0 && value.length <= 80) safeParams[key] = value;
+        }
         window.gtag("event", eventName, safeParams);
       }
+    }
+
+    // 第一轮只在西语 /es/ 记录漏斗事件，避免与另外四语的口径混在一起。
+    function trackEsEvent(eventName, params = {}) {
+      if (LANG !== "es") return;
+      trackEvent(eventName, { ...eventBaseParams(), ...params });
+    }
+
+    function trackEsEventOnce(eventName, params = {}, dedupeKey = eventName) {
+      if (LANG !== "es") return;
+      try {
+        const key = "soulvirtues_ga_once_v1:" + dedupeKey;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, "1");
+      } catch (e) {
+        // 存储不可用时宁可不发，也不冒重复计数的风险。
+        return;
+      }
+      trackEsEvent(eventName, params);
+    }
+
+    function eventBaseParams() {
+      let device = "desktop";
+      try {
+        if (window.matchMedia("(max-width: 640px)").matches) device = "mobile";
+        else if (window.matchMedia("(max-width: 1024px)").matches) device = "tablet";
+      } catch (e) {}
+      let source = "direct";
+      try {
+        const utm = new URLSearchParams(location.search).get("utm_source");
+        if (utm) source = utm.slice(0, 60);
+        else if (document.referrer) {
+          const host = new URL(document.referrer).hostname;
+          if (host && host !== location.hostname) source = host.slice(0, 60);
+        }
+      } catch (e) {}
+      return { device, source, page: location.pathname.slice(0, 80) };
     }
 
     function getShareUrl() {
@@ -1947,6 +1990,7 @@ const comparisonPairsJson = JSON.stringify(Object.fromEntries(
     const checkoutBtn = document.getElementById("btn-checkout-waffo");
     if (checkoutBtn) {
       checkoutBtn.addEventListener("click", async () => {
+        trackEsEvent("paywall_click", { language: LANG });
         const textEl = document.getElementById("btn-checkout-text");
         const spinner = document.getElementById("btn-checkout-spinner");
         const feedback = document.getElementById("checkout-status");
@@ -1978,6 +2022,8 @@ const comparisonPairsJson = JSON.stringify(Object.fromEntries(
           } else if (typeof response.data.checkoutUrl === "string") {
             const url = new URL(response.data.checkoutUrl);
             if (url.protocol !== "https:" || !["checkout.waffo.ai", "pancake.waffo.ai"].includes(url.hostname)) throw new Error(copy.invalidLink);
+            // 服务端没有 GA4 密钥时由浏览器补发一次，订单号不会进入前端参数。
+            if (response.data.analytics === "client") trackEsEventOnce("checkout_created", { language: LANG }, "checkout_created:" + access.id);
             location.assign(url.href);
           } else throw new Error(copy.incompleteResponse);
         } catch (error) {
@@ -1988,6 +2034,18 @@ const comparisonPairsJson = JSON.stringify(Object.fromEntries(
           checkoutBtn.disabled = false;
         }
       });
+    }
+
+    // 付费区首次进入视口才算“看到”，每个会话只记一次。
+    const premiumCard = document.getElementById("premium-unlock-card");
+    if (premiumCard && typeof IntersectionObserver === "function") {
+      const premiumObserver = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          trackEsEventOnce("paywall_view", { language: LANG }, "paywall_view:" + LANG);
+          premiumObserver.disconnect();
+        }
+      }, { threshold: 0.5 });
+      premiumObserver.observe(premiumCard);
     }
 
     document.getElementById("btn-retake")?.addEventListener("click", () => {

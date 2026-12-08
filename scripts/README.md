@@ -34,3 +34,4 @@
 - check_gsc_day90_p0p3_review.py：第 90 天 P0-P3 策略逐项复核计算器，从 GSC 定稿 JSON 重算西语美德页 CTR、英语单数词、对比页止损线、俄语导航流量占比、品牌/品类词分窗与无尾斜杠残留，并读取 seo report JSON 的技术项明细
 
 - check_delivery_maintenance.cjs：SQLite 定向验证漏通知恢复、cron 鉴权、并发邮件去重、退款拒绝、旧凭证兼容、报告过期后邮件链接失效与测试收件隔离
+- check_funnel_events.mjs：静态验证 /es/ 漏斗四个前端事件、会话级去重、服务端事件去重键、GA4 密钥边界与成功页兜底不重复计数
