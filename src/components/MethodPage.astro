@@ -91,6 +91,11 @@ const codes = Object.keys(t.souls) as (keyof typeof t.souls)[];
 
     <section id="themes" class="scroll-mt-24 pixel-card-sub p-5 sm:p-8">
       <h2 class="text-xl font-bold font-mono text-white mb-5">{copy.definitionTitle}</h2>
+      {lang === 'en' && (
+        <p class="text-sm text-gray-300 leading-relaxed mb-5">
+          For relationship-focused communication patterns, see our separate <a href="/love-language-test/" class="text-cyan-300 underline">Love Language Test</a>.
+        </p>
+      )}
       <dl class="space-y-5">
         {codes.map(code => (
           <div>

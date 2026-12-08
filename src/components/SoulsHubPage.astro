@@ -223,6 +223,9 @@ const structuredData = {
       </h2>
       <p class="text-xs sm:text-sm text-gray-300 max-w-2xl mx-auto mb-6">
         {copy.sectionTestBody}
+        {lang === 'en' && (
+          <> You can also explore how you express care in relationships with our <a href="/love-language-test/" class="text-cyan-300 underline">free love language test</a>.</>
+        )}
       </p>
       <p class="text-xs sm:text-sm text-gray-300 max-w-2xl mx-auto mb-6">
         <a href={lang === 'ja' ? '/ja/soul-colors/' : '/soul-colors/'} class="text-cyan-300 underline">
