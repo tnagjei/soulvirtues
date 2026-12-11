@@ -100,7 +100,7 @@ export const SOUL_DETAILS: Record<string, SoulDetail> = {
     ballGameFlag: 'Red Flag',
     ballGameQuote: "Bravery. Justice. Integrity. Kindness. Perseverance. Patience. Using these, you were able to win at 'Ball Game.'",
     tagQuote: 'Despite how many times I fell, I always got back up.',
-    seoTitle: 'Determination Soul Undertale (Red SOUL) - Lore, Items & Meaning',
+    seoTitle: 'Determination SOUL (Red): Undertale Lore, Items & Meaning',
     seoDescription: 'Explore the red Undertale SOUL, its equipment, free movement and the fan interpretation of Determination. Includes lore sources and reflection exercises.',
     gameLore: 'Undertale establishes Determination as a power connected with human SOUL persistence and SAVE. The game does not explicitly name Determination as the Red SOUL trait; that label is a familiar fan interpretation. For this site\'s distinction between choosing a goal and continuing useful effort, compare <a href="/compare/determination-vs-perseverance/" class="text-red-400 hover:text-white underline font-semibold">Determination vs Perseverance</a>.',
     battleMechanicsTitle: 'Standard Red SOUL (Free 360-Degree Movement)',
