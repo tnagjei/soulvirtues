@@ -230,3 +230,10 @@
 3. 回执、原始证据和当天 `MANIFEST-YYYY-MM-DD.md` 都要算 md5；密钥、令牌、密码原文绝不落盘。
 4. “已派发”不等于“已完成”；无可回读证据不写完成。
 5. 未扫完的对话要写清已扫条数、剩余条数、卡点和下一步，不能冒充全扫完。
+
+---
+
+## 17. 线上样式与排版注意点
+
+- 线上预编译 `style.css` 不含 Tailwind 任意宽度类（如 `min-w-[560px]`）：新加或改造数据表时，外层 `<div>` 加内联 `style="overflow-x:auto;-webkit-overflow-scrolling:touch"`，`<table>` 加内联 `style="min-width:500px"`（按列数取 500–600），确保 375px / 430px 手机端可横滑且整页不溢出。
+- 像素展示字体（`font-mono`）仅用于标题与徽标，勿用于小号 CTA 按钮、来源注记或 `→` 箭头（小屏渲染偏挤）；主 CTA 统一用红底白框清晰无衬线按钮（`bg-red-600 hover:bg-red-500 border-2 border-white text-white font-bold`）。
